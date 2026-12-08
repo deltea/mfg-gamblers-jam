@@ -1,17 +1,34 @@
 class_name Crank extends Node3D
 ## A crank the player can attach to CrankPoints to crank them.
 
+## How far the player can get b4 the crank detaches.
+@export var detach_distance := 5.0
+## How far the player can crank the crank from.
+@export var release_distance := 2.5
+
 ## The crank point this crank is currently attached to.
 var _crank_point :CrankPoint
 
 # The plane representing the turning space.
 var _plane :Plane
 
+# Equivalent to _crank_point.held, or should be.
+var _cranking := false:
+	set(to):
+		if _crank_point:
+			_crank_point.held = to
+		_cranking = to
+var _player :Player
+
 # Returns whether this crank is attached to a given CrankPoint.
-func is_attached_to(to :CrankPoint):
+func is_attached(to :CrankPoint = null) -> bool:
+	if to == null:
+		return _crank_point != null
 	return _crank_point == to
 
 func attach(to :CrankPoint) -> void:
+	
+	if _crank_point: return
 	
 	# Update the parent.
 	var old_parent := get_parent()
@@ -24,6 +41,7 @@ func attach(to :CrankPoint) -> void:
 	
 	# Update the transform and crank point.
 	_crank_point = to
+	_cranking = _cranking # (updates held state to correct)
 	global_transform = to.global_transform
 	show()
 	
@@ -32,31 +50,64 @@ func attach(to :CrankPoint) -> void:
 
 func detach() -> void:
 	
+	_crank_point.held = false
 	_crank_point = null
 	
 	hide()
 
-var _cranking := false
-var _player :Player
+func _process(_delta: float) -> void:
+	if _player:
+		var dist := _player.global_position.distance_to(global_position)
+		
+		
+		if _crank_point:
+			print(_crank_point.held, " vs ", _cranking)
+		
+		# No crankin' that solja boy from across the map. Let go of the crank
+		# if too far.
+		if _cranking and dist > release_distance:
+			_cranking = false
+		
+		# Detach from the crank point if the player gets too far.
+		if is_attached() and dist > detach_distance:
+			detach()
+
+# Turn on and off the turning toggle as the player commands.
 func on_interaction(player :Player, start :bool) -> void:
-	
 	_player = player
 	_cranking = start
 	
-func _input(event: InputEvent) -> void:
+func _input(_event: InputEvent) -> void:
 	
 	if not _cranking: return
 	if not _player: return
 	
-	var new_pos =  _plane.intersects_ray(_player.get_look_origin(), _player.get_look_dir())
+	## A point in space representing the target rotation.
+	## Where the player's look direction intersects with a plane based
+	## on the current rotation.
+	var new_rot :Vector3 =  _plane.intersects_ray(_player.get_look_origin(), _player.get_look_dir())
 	
-	if new_pos:
-		print("S!")
-		$Indicator.global_position = new_pos
+	if new_rot:
 		
-		# Update the target basis for crank rotation.
-		_crank_point.target_basis = Basis.looking_at(new_pos - global_position, _crank_point.basis.y)
+		# Figure out the angle between the current rot and target rot.
+		var v1 = (new_rot - global_position).normalized()
+		var v2 = (-global_basis.z).normalized()
+		var axis = v1.cross(v2).normalized()
+		var angle = -acos(v1.dot(v2))
 		
-		$Indicator2.global_position = global_position + (global_basis.x)
+		# The axis believes the angle is always negative, as it can be either
+		# +y or -y in relation to the crank. Fix this by comparing to the actual
+		# basis, and flip the sign if they're equal (the angle is negative by
+		# default) to regain the sign information
+		var direction := -1.0 if axis.is_equal_approx(global_basis.y) else 1.0
+		
+		# Pass off the angle to the crank point.
+		_crank_point.inertia = angle * direction
+		
+		# Debug stuff.
+		$Indicator. global_position = global_position + v1
+		$Indicator2.global_position = global_position + v2
+		$Indicator3.global_position = global_position + axis
+		$Indicator4.global_position = global_position + v1.rotated(axis, angle / 2.)
 	else:
 		$Indicator.global_position = _player.get_look_origin() + (_player.get_look_dir() * 0.4)

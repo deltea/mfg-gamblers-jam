@@ -26,9 +26,28 @@ material = SubResource("StandardMaterial3D_uwfbb")
 size = Vector3(0.1, 0.5, 0.1)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_dhcmq"]
-radius = 0.15
+radius = 0.25
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7haqe"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_dhcmq"]
+material = SubResource("StandardMaterial3D_7haqe")
+radius = 0.05
+height = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jt65n"]
+albedo_color = Color(1, 0.5019608, 0.5019608, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_onw7v"]
+material = SubResource("StandardMaterial3D_jt65n")
+radius = 0.05
+height = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ck78r"]
+albedo_color = Color(0.4392157, 0.972549, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_qn80o"]
+material = SubResource("StandardMaterial3D_ck78r")
 radius = 0.05
 height = 0.1
 
@@ -52,10 +71,17 @@ collision_layer = 4
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TurnDetector" unique_id=1410852366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07391012, 0)
 shape = SubResource("SphereShape3D_dhcmq")
 
 [node name="Indicator" type="MeshInstance3D" parent="." unique_id=2004869399]
 mesh = SubResource("SphereMesh_dhcmq")
 
 [node name="Indicator2" type="MeshInstance3D" parent="." unique_id=1886986858]
+mesh = SubResource("SphereMesh_onw7v")
+
+[node name="Indicator3" type="MeshInstance3D" parent="." unique_id=1404993015]
+mesh = SubResource("SphereMesh_qn80o")
+
+[node name="Indicator4" type="MeshInstance3D" parent="." unique_id=1922138442]
 mesh = SubResource("SphereMesh_dhcmq")
