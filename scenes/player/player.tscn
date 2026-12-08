@@ -20,4 +20,3 @@ mesh = SubResource("CapsuleMesh_dovo2")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="Camera" parent="Head" unique_id=146639916 instance=ExtResource("2_dovo2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)

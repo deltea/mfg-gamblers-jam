@@ -14,29 +14,37 @@ sky_material = SubResource("ProceduralSkyMaterial_nqvqg")
 background_mode = 2
 sky = SubResource("Sky_oafy4")
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_o3ccl"]
-size = Vector2(25, 25)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_oafy4"]
-size = Vector3(25, 2, 25)
-
 [node name="Main" type="Node3D" unique_id=31864584]
 script = ExtResource("1_o3ccl")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=577246487]
 environment = SubResource("Environment_3os3j")
 
-[node name="Floor" type="StaticBody3D" parent="." unique_id=1865059787]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=660623521]
-mesh = SubResource("PlaneMesh_o3ccl")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1210297875]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
-shape = SubResource("BoxShape3D_oafy4")
-
 [node name="Player" parent="." unique_id=1891115328 instance=ExtResource("2_nqvqg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=634973200]
 transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=135660364]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=935383478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+size = Vector3(4, 1, 16)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=820668861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
+size = Vector3(4, 1, 16)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=449740151]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 2.5, 2, 0)
+size = Vector3(6, 1, 16)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1488126514]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 2, -8.5)
+size = Vector3(6, 6, 1)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=491793732]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -2.5, 2, 0)
+size = Vector3(6, 1, 16)
