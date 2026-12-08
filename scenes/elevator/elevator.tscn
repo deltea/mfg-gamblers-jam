@@ -1,17 +1,42 @@
 [gd_scene format=3 uid="uid://dairnlxo7331s"]
 
 [ext_resource type="Script" uid="uid://duvs2jv1jhyil" path="res://scenes/elevator/elevator.gd" id="1_x8gua"]
+[ext_resource type="Texture2D" uid="uid://cvyyaqccxabgw" path="res://assets/textures/placeholder_textures/orange/texture_12.png" id="2_7w7uo"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_daa6b"]
+albedo_texture = ExtResource("2_7w7uo")
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_7w7uo"]
+material = SubResource("StandardMaterial3D_daa6b")
 size = Vector3(1, 6, 4)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_21fob"]
+albedo_texture = ExtResource("2_7w7uo")
+uv1_triplanar = true
+uv1_world_triplanar = true
+
 [sub_resource type="BoxMesh" id="BoxMesh_hadwe"]
+material = SubResource("StandardMaterial3D_21fob")
 size = Vector3(1, 6, 6)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hadwe"]
+albedo_texture = ExtResource("2_7w7uo")
+uv1_triplanar = true
+uv1_world_triplanar = true
+
 [sub_resource type="BoxMesh" id="BoxMesh_21fob"]
+material = SubResource("StandardMaterial3D_hadwe")
 size = Vector3(4, 1, 4)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8ved2"]
+albedo_texture = ExtResource("2_7w7uo")
+uv1_triplanar = true
+uv1_world_triplanar = true
+
 [sub_resource type="BoxMesh" id="BoxMesh_x8gua"]
+material = SubResource("StandardMaterial3D_8ved2")
 size = Vector3(1, 6, 4)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_x8gua"]

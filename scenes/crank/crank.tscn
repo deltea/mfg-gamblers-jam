@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://41kbsiavpcjv"]
+
+[ext_resource type="Script" uid="uid://cse3ab1xoigw0" path="res://scenes/crank/crank.gd" id="1_7haqe"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x5rj2"]
+albedo_color = Color(0.4392157, 0.078431375, 0.078431375, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ncx8q"]
+material = SubResource("StandardMaterial3D_x5rj2")
+size = Vector3(0.15, 0.15, 0.15)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v4dds"]
+albedo_color = Color(0.2784314, 0.050980393, 0.050980393, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cv4rg"]
+material = SubResource("StandardMaterial3D_v4dds")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.15
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uwfbb"]
+albedo_color = Color(0.4392157, 0.078431375, 0.078431375, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_p63b6"]
+material = SubResource("StandardMaterial3D_uwfbb")
+size = Vector3(0.1, 0.5, 0.1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_dhcmq"]
+radius = 0.15
+
+[sub_resource type="SphereMesh" id="SphereMesh_dhcmq"]
+radius = 0.05
+height = 0.1
+
+[node name="Crank" type="Node3D" unique_id=1266649548]
+script = ExtResource("1_7haqe")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1128415142]
+mesh = SubResource("BoxMesh_ncx8q")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=840365009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29, -0.361)
+mesh = SubResource("CylinderMesh_cv4rg")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1170247747]
+transform = Transform3D(-2.3421729e-08, 3.690674e-08, -1, 0.84432787, 0.5358267, 0, 0.5358267, -0.84432787, -4.371139e-08, 0, 0.14, -0.168)
+mesh = SubResource("BoxMesh_p63b6")
+
+[node name="TurnDetector" type="Area3D" parent="." unique_id=881437564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.272, -0.353)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TurnDetector" unique_id=1410852366]
+shape = SubResource("SphereShape3D_dhcmq")
+
+[node name="Indicator" type="MeshInstance3D" parent="." unique_id=2004869399]
+mesh = SubResource("SphereMesh_dhcmq")
+
+[node name="Indicator2" type="MeshInstance3D" parent="." unique_id=1886986858]
+mesh = SubResource("SphereMesh_dhcmq")

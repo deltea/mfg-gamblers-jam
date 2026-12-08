@@ -2,7 +2,10 @@
 
 [ext_resource type="Script" uid="uid://b611mtbn8ti4s" path="res://scenes/rooms/main.gd" id="1_o3ccl"]
 [ext_resource type="PackedScene" uid="uid://dd3bwf66hkitg" path="res://scenes/player/player.tscn" id="2_nqvqg"]
+[ext_resource type="Texture2D" uid="uid://5rumcdy8kj1o" path="res://assets/textures/placeholder_textures/orange/texture_04.png" id="3_hhji2"]
 [ext_resource type="PackedScene" uid="uid://dairnlxo7331s" path="res://scenes/elevator/elevator.tscn" id="3_oafy4"]
+[ext_resource type="Texture2D" uid="uid://c12rgicks8vt4" path="res://assets/textures/placeholder_textures/dark/texture_08.png" id="4_4pw6x"]
+[ext_resource type="PackedScene" uid="uid://j6rcm6qbqmlb" path="res://scenes/crank_point/crank_point.tscn" id="6_4pw6x"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nqvqg"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -16,6 +19,16 @@ background_mode = 1
 sky = SubResource("Sky_oafy4")
 ambient_light_source = 2
 ambient_light_color = Color(0.8047426, 0.80474263, 0.8047426, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p63b6"]
+albedo_texture = ExtResource("3_hhji2")
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i6j6h"]
+albedo_texture = ExtResource("4_4pw6x")
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [node name="Main" type="Node3D" unique_id=31864584]
 script = ExtResource("1_o3ccl")
@@ -31,26 +44,32 @@ transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=135660364]
 use_collision = true
+collision_layer = 2
 
 [node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=935383478]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 size = Vector3(4, 1, 16)
+material = SubResource("StandardMaterial3D_p63b6")
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=820668861]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
 size = Vector3(4, 1, 16)
+material = SubResource("StandardMaterial3D_i6j6h")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=449740151]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 2.5, 2, 0)
 size = Vector3(6, 1, 16)
+material = SubResource("StandardMaterial3D_i6j6h")
 
 [node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1488126514]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 2, -8.5)
 size = Vector3(6, 6, 1)
+material = SubResource("StandardMaterial3D_i6j6h")
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=491793732]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -2.5, 2, 0)
 size = Vector3(6, 1, 16)
+material = SubResource("StandardMaterial3D_i6j6h")
 
 [node name="Elevator" parent="." unique_id=1435485680 instance=ExtResource("3_oafy4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.5)
@@ -59,3 +78,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.5)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -6)
 light_energy = 2.0
 omni_range = 10.0
+
+[node name="CrankPoint" parent="." unique_id=497848279 instance=ExtResource("6_4pw6x")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 1.883959, 1.1533518, 0)
+
+[node name="CrankPoint2" parent="." unique_id=860253853 instance=ExtResource("6_4pw6x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.86654556, 0.08096886, 1.4827589)
+
+[node name="CrankPoint3" parent="." unique_id=888971698 instance=ExtResource("6_4pw6x")]
+transform = Transform3D(0.7071067, -0.7071068, 0, 0.7071068, 0.7071067, 0, 0, 0, 1, 1.5473808, 0.8021635, 4.014891)
