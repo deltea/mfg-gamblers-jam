@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b611mtbn8ti4s" path="res://scenes/rooms/main.gd" id="1_o3ccl"]
 [ext_resource type="PackedScene" uid="uid://dd3bwf66hkitg" path="res://scenes/player/player.tscn" id="2_nqvqg"]
+[ext_resource type="PackedScene" uid="uid://dairnlxo7331s" path="res://scenes/elevator/elevator.tscn" id="3_oafy4"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nqvqg"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -11,8 +12,10 @@ ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 sky_material = SubResource("ProceduralSkyMaterial_nqvqg")
 
 [sub_resource type="Environment" id="Environment_3os3j"]
-background_mode = 2
+background_mode = 1
 sky = SubResource("Sky_oafy4")
+ambient_light_source = 2
+ambient_light_color = Color(0.8047426, 0.80474263, 0.8047426, 1)
 
 [node name="Main" type="Node3D" unique_id=31864584]
 script = ExtResource("1_o3ccl")
@@ -48,3 +51,11 @@ size = Vector3(6, 6, 1)
 [node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=491793732]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -2.5, 2, 0)
 size = Vector3(6, 1, 16)
+
+[node name="Elevator" parent="." unique_id=1435485680 instance=ExtResource("3_oafy4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.5)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1761564416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -6)
+light_energy = 2.0
+omni_range = 10.0

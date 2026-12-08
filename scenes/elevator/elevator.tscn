@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dairnlxo7331s"]
+
+[ext_resource type="Script" uid="uid://duvs2jv1jhyil" path="res://scenes/elevator/elevator.gd" id="1_x8gua"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_7w7uo"]
+size = Vector3(1, 6, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hadwe"]
+size = Vector3(1, 6, 6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_21fob"]
+size = Vector3(4, 1, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x8gua"]
+size = Vector3(1, 6, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x8gua"]
+size = Vector3(4, 1, 4)
+
+[node name="Elevator" type="AnimatableBody3D" unique_id=1378690861]
+script = ExtResource("1_x8gua")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=920616053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2, 1.5)
+mesh = SubResource("BoxMesh_7w7uo")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=684030497]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 2, 4)
+mesh = SubResource("BoxMesh_hadwe")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1104878639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 1.5)
+mesh = SubResource("BoxMesh_21fob")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=1479281745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 1.5)
+mesh = SubResource("BoxMesh_21fob")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=212043988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2, 1.5)
+mesh = SubResource("BoxMesh_x8gua")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1300782271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 1.5)
+shape = SubResource("BoxShape3D_x8gua")
