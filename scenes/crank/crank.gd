@@ -56,12 +56,11 @@ func detach() -> void:
 	hide()
 
 func _process(_delta: float) -> void:
+	
+	update_inertia()
+	
 	if _player:
 		var dist := _player.global_position.distance_to(global_position)
-		
-		
-		if _crank_point:
-			print(_crank_point.held, " vs ", _cranking)
 		
 		# No crankin' that solja boy from across the map. Let go of the crank
 		# if too far.
@@ -77,7 +76,7 @@ func on_interaction(player :Player, start :bool) -> void:
 	_player = player
 	_cranking = start
 	
-func _input(_event: InputEvent) -> void:
+func update_inertia() -> void:
 	
 	if not _cranking: return
 	if not _player: return
@@ -91,15 +90,14 @@ func _input(_event: InputEvent) -> void:
 		
 		# Figure out the angle between the current rot and target rot.
 		var v1 = (new_rot - global_position).normalized()
-		var v2 = (-global_basis.z).normalized()
+		var v2 = -global_basis.z.normalized()
 		var axis = v1.cross(v2).normalized()
-		var angle = -acos(v1.dot(v2))
+		var angle = acos(v1.dot(v2))
 		
 		# The axis believes the angle is always negative, as it can be either
 		# +y or -y in relation to the crank. Fix this by comparing to the actual
-		# basis, and flip the sign if they're equal (the angle is negative by
-		# default) to regain the sign information
-		var direction := -1.0 if axis.is_equal_approx(global_basis.y) else 1.0
+		# basis, and flip the sign if they're inequal to regain the sign information
+		var direction := 1.0 if axis.is_equal_approx(global_basis.y) else -1.0
 		
 		# Pass off the angle to the crank point.
 		_crank_point.inertia = angle * direction

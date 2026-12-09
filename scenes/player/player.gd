@@ -14,16 +14,18 @@ const CRANK_SCENE := preload("uid://41kbsiavpcjv")
 @onready var head: Node3D = $Head
 @onready var cam: Camera = $Head/Camera
 @onready var ray :RayCast3D = $Head/InteractionDetector
+@onready var interact_indicator :InteractIndicator = $CanvasLayer/InteractIndicator
 
 var mouse_delta := Vector2.ZERO
 var is_grounded := false
-var interactee :Node # The node currently being interacted with.
 var crank :Crank # The crank this player owns.
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
+	# Set up the crank.
 	crank = CRANK_SCENE.instantiate()
+	crank.on_interaction(self, false)
 
 
 func _physics_process(dt: float) -> void:
@@ -59,27 +61,17 @@ func check_grounded() -> void:
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("esc"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-
+	
 	if event is InputEventMouseButton:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		
 		# Pressing down; look for something to interact w/.
 		if event.pressed:
 			
-			if ray.is_colliding():
-				
-				# Figure out where it collides.
-				var collider := ray.get_collider()
-				
-				# Search up the tree for a node w/ a script; 
-				# that's the actual thing to notify.
-				while collider.get_script() == null and collider.get_parent() != null:
-					collider = collider.get_parent()
-				
-				# Notify that script if it wants to know.
-				if collider.has_method("on_interaction"):
-					collider.call("on_interaction", self, true)
-					interactee = collider
+			# Notify that script if it wants to know.
+			if looking_at and looking_at.has_method("on_interaction"):
+				looking_at.call("on_interaction", self, true)
+				interactee = looking_at
 				
 		# Releasing. Tell whatever was pressed.
 		else:
@@ -95,6 +87,29 @@ func _input(event: InputEvent) -> void:
 			rotate_y(-event.relative.x * MOUSE_SENS * 0.002)
 			head.rotate_x(-event.relative.y * MOUSE_SENS * 0.002)
 			head.rotation.x = clamp(head.rotation.x, deg_to_rad(-90), deg_to_rad(90))
+	
+	
+	update_looking_at()
+
+# Some neat info about what the player's looking at.
+var looking_at :Node # The node currently being looked at.
+var interactee :Node # The node currently being interacted with.
+
+func update_looking_at() -> void:
+	if ray.is_colliding():
+		
+		# Figure out where it collides.
+		looking_at = ray.get_collider()
+		
+		# Search up the tree for a node w/ a script; 
+		# that's the actual thing to notify.
+		while looking_at.get_script() == null and looking_at.get_parent() != null:
+			looking_at = looking_at.get_parent()
+		
+	else:
+		looking_at = null
+	
+	interact_indicator.can_interact = looking_at != null and interactee == null
 
 # Some neat info about where the player's looking.
 func get_look_origin() -> Vector3:

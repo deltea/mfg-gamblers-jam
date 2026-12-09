@@ -6,14 +6,14 @@
 size = Vector3(0.1, 0.20136718, 0.1)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_l2hhy"]
-radius = 0.15
+radius = 0.14
 
 [node name="CrankPoint" type="Marker3D" unique_id=497848279]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 script = ExtResource("1_vh4ir")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1845510036]
-transform = Transform3D(0.70710677, 1.2802772e-08, -0.7071067, 1.2802769e-08, 0.9999999, 3.0908613e-08, 0.7071067, -3.0908613e-08, 0.70710665, 0, -0.050683618, 0)
+transform = Transform3D(0.70710677, 1.2802767e-08, -0.7071067, 1.2802769e-08, 0.9999999, 3.0908616e-08, 0.7071067, -3.0908616e-08, 0.70710677, 0, -0.050683618, 0)
 mesh = SubResource("BoxMesh_dhcmq")
 
 [node name="AttachDetector" type="Area3D" parent="." unique_id=2081615233]
