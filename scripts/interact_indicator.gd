@@ -18,4 +18,4 @@ func _draw() -> void:
 	if can_interact:
 		draw_circle(size / 2., radius, Color.WHITE, false, thickness)
 	else:
-		draw_circle(size / 2., radius, Color.WHITE, true, thickness)
+		draw_circle(size / 2., radius, Color.WHITE, true)

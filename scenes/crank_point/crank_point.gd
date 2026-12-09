@@ -1,6 +1,14 @@
 class_name CrankPoint extends Marker3D
 ## A point within the world the player can attach a crank to and turn.
 
+# Emitted whenever this point is cranked in any direction.
+signal cranked(amount :float)
+
+# Emitted when the crank is maxed out, ie it hits its upper bound.
+signal maxed_out
+# Emitted when the crank hits its lower bound.
+signal mined_out
+
 ## How much this point... doesn't wanna be cranked.
 @export_range(1.0, 15.0) var resistance := 4.0
 
@@ -40,21 +48,30 @@ func _process(delta: float) -> void:
 		# Apply the resistance.
 		var this_angle := inertia / resistance
 		
+		# Do the actual rotation + update the running total.
 		rotate(basis.y, -this_angle)
 		total_rotation += this_angle
 		
-		# inertia stores how much rotation remains to be applied.
-		# update it.
+		# Detecting + emitting for hitting the bounds.
+		if restriction != Vector2(-INF, INF) and abs(inertia) > 0.01:
+			if abs(total_rotation - restriction.y) < 0.01:
+				maxed_out.emit()
+			elif abs(total_rotation - restriction.x) < 0.01:
+				mined_out.emit()
+		
+		# inertia stores how much rotation remains to 
+		# be applied. update it.
 		inertia -= this_angle
 		
+		cranked.emit(this_angle)
 	
 	if not held and return_speed > 0:
 		inertia = -sign(total_rotation) * return_speed * resistance * delta
 		
 		# Clamp the inertia so it's guaranteed to not push total rotation over.
 		inertia = clampf(total_rotation + (inertia / resistance), -total_rotation, total_rotation) - total_rotation
-	
 
+# Ran when the player tries to interact w/ this crank point.
 func on_interaction(player :Player, start :bool) -> void:
 	
 	if start:
@@ -63,3 +80,12 @@ func on_interaction(player :Player, start :bool) -> void:
 			player.crank.attach(self)
 		else:
 			player.crank.detach()
+
+## Returns the 'potential' of this crank, 0.0 - 1.0, if it has a
+## restriction (total_rotation / restriction max). Good for activation.
+## If no restriction, returns -1.0
+func get_potential() -> float:
+	if restriction == Vector2(-INF, INF):
+		return -1.
+	
+	return (total_rotation - restriction.x) / (restriction.y - restriction.x)
