@@ -1,12 +1,15 @@
 class_name Player extends CharacterBody3D
 
 
-const MOUSE_SENS = 1.0
-const MAX_SPEED = 8.0
+const MOUSE_SENS = 4.0
 const DECELERATION = 100.0
 const ACCELERATION = 100.0
 const JUMP_HEIGHT = 0.8
 const GRAVITY = 15.0
+
+var WALK_SPEED = 4.0
+var RUN_SPEED = 8.0
+var MAX_SPEED = 0.0
 
 const CRANK_SCENE := preload("uid://41kbsiavpcjv")
 
@@ -36,6 +39,10 @@ func _physics_process(dt: float) -> void:
 
 	if Input.is_action_just_pressed("jump") and is_grounded:
 		velocity.y = sqrt(2 * JUMP_HEIGHT * GRAVITY)
+	if Input.is_action_pressed("sprint"):
+		MAX_SPEED = RUN_SPEED
+	else:
+		MAX_SPEED = WALK_SPEED
 
 	var input := Input.get_vector("left", "right", "forward", "backward")
 	var dir = Vector3(input.x, 0, input.y).rotated(Vector3.UP, rotation.y).normalized()

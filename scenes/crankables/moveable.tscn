@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dnw3ip0ijeovv"]
+
+[ext_resource type="Script" uid="uid://cqdbhpjvkmvu0" path="res://scripts/moveable.gd" id="1_cok55"]
+
+[node name="Moveable" type="Node3D" unique_id=563965939]
+script = ExtResource("1_cok55")

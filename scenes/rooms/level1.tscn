@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://doiig2g7okvny"]
+
+[ext_resource type="Script" uid="uid://b611mtbn8ti4s" path="res://scenes/rooms/main.gd" id="1_foc25"]
+[ext_resource type="PackedScene" uid="uid://dd3bwf66hkitg" path="res://scenes/player/player.tscn" id="2_el85t"]
+[ext_resource type="Texture2D" uid="uid://5rumcdy8kj1o" path="res://assets/textures/placeholder_textures/orange/texture_04.png" id="3_pum76"]
+[ext_resource type="Texture2D" uid="uid://c12rgicks8vt4" path="res://assets/textures/placeholder_textures/dark/texture_08.png" id="4_n4a3v"]
+[ext_resource type="PackedScene" uid="uid://dairnlxo7331s" path="res://scenes/elevator/elevator.tscn" id="5_svwif"]
+[ext_resource type="PackedScene" uid="uid://j6rcm6qbqmlb" path="res://scenes/crank_point/crank_point.tscn" id="6_w1c7e"]
+[ext_resource type="PackedScene" uid="uid://dnw3ip0ijeovv" path="res://scenes/crankables/moveable.tscn" id="7_el85t"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nqvqg"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_oafy4"]
+sky_material = SubResource("ProceduralSkyMaterial_nqvqg")
+
+[sub_resource type="Environment" id="Environment_3os3j"]
+background_mode = 1
+sky = SubResource("Sky_oafy4")
+ambient_light_source = 2
+ambient_light_color = Color(0.8047426, 0.80474263, 0.8047426, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p63b6"]
+albedo_texture = ExtResource("3_pum76")
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i6j6h"]
+albedo_texture = ExtResource("4_n4a3v")
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_el85t"]
+albedo_texture = ExtResource("3_pum76")
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[node name="Main" type="Node3D" unique_id=31864584]
+script = ExtResource("1_foc25")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=577246487]
+environment = SubResource("Environment_3os3j")
+
+[node name="Player" parent="." unique_id=1891115328 instance=ExtResource("2_el85t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1, 10)
+collision_mask = 3
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=634973200]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=135660364]
+use_collision = true
+collision_layer = 2
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=935383478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.5, 4.5)
+size = Vector3(10, 1, 7)
+material = SubResource("StandardMaterial3D_p63b6")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D" unique_id=693781917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.5, -20.5)
+size = Vector3(10, 1, 7)
+material = SubResource("StandardMaterial3D_p63b6")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=843041195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -12)
+size = Vector3(4, 1, 6)
+material = SubResource("StandardMaterial3D_p63b6")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=449740151]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 2.5, 2, -8)
+size = Vector3(6, 1, 32)
+material = SubResource("StandardMaterial3D_i6j6h")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1241960700]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -8.5, 2, -8)
+size = Vector3(6, 1, 32)
+material = SubResource("StandardMaterial3D_i6j6h")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D" unique_id=205131024]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -5.5, 0.75, 1.25)
+size = Vector3(1.5, 1, 0.5)
+material = SubResource("StandardMaterial3D_i6j6h")
+
+[node name="Elevator" parent="." unique_id=1435485680 instance=ExtResource("5_svwif")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 8.5)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1761564416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -6)
+light_energy = 2.0
+omni_range = 10.0
+
+[node name="CrankPoint" parent="." unique_id=497848279 instance=ExtResource("6_w1c7e")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 1.883959, 1.1533518, 0)
+
+[node name="CrankPoint2" parent="." unique_id=1018654956 instance=ExtResource("6_w1c7e")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 1.883959, 1.1533518, 1)
+ratchet_direction = 1
+
+[node name="CrankPoint3" parent="." unique_id=1741335765 instance=ExtResource("6_w1c7e")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 1.883959, 1.1533518, 2)
+restriction = Vector2(0, 6.283)
+
+[node name="CrankPoint6" parent="." unique_id=1858404588 instance=ExtResource("6_w1c7e")]
+transform = Transform3D(-3.3001185e-15, -7.54979e-08, 1, 1, -4.371139e-08, 4.2351647e-22, 4.371139e-08, 1, 7.54979e-08, -5.5, 1, 1.5)
+resistance = 2.0
+restriction = Vector2(0, 25.133)
+
+[node name="CrankPoint5" parent="." unique_id=109099297 instance=ExtResource("6_w1c7e")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 1.883959, 1.1533518, 3)
+return_speed = 120.0
+
+[node name="CrankPoint4" parent="." unique_id=1114522394 instance=ExtResource("6_w1c7e")]
+transform = Transform3D(0, -1, 4.371139e-08, -4.371139e-08, -4.3711385e-08, -1, 1, 0, -4.371139e-08, 1.883959, 1.1533519, -1.9065375)
+resistance = 1.5
+ratchet_direction = 1
+restriction = Vector2(0, 1.571)
+return_speed = 20.0
+
+[node name="Moveable" parent="." unique_id=563965939 node_paths=PackedStringArray("crank_point") instance=ExtResource("7_el85t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 4, -3)
+crank_point = NodePath("../CrankPoint6")
+end_pos = Vector3(0, -6, 0)
+mult = 0.25
+
+[node name="Platform" type="CSGBox3D" parent="Moveable" unique_id=843477804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(4, 1, 4)
+material = SubResource("StandardMaterial3D_el85t")

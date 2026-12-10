@@ -33,8 +33,6 @@ var inertia :float
 var total_rotation := 0.0
 
 func _process(delta: float) -> void:
-	
-	
 	if inertia != 0:
 		
 		# If there's a rachet, restrict for it.

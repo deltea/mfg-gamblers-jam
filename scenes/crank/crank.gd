@@ -2,7 +2,7 @@ class_name Crank extends Node3D
 ## A crank the player can attach to CrankPoints to crank them.
 
 ## How far the player can get b4 the crank detaches.
-@export var detach_distance := 5.0
+@export var detach_distance := 7.5
 ## How far the player can crank the crank from.
 @export var release_distance := 2.5
 
