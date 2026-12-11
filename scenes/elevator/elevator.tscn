@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://duvs2jv1jhyil" path="res://scenes/elevator/elevator.gd" id="1_x8gua"]
 [ext_resource type="Texture2D" uid="uid://cvyyaqccxabgw" path="res://assets/textures/placeholder_textures/orange/texture_12.png" id="2_7w7uo"]
+[ext_resource type="PackedScene" uid="uid://j6rcm6qbqmlb" path="res://scenes/crank_point/crank_point.tscn" id="3_21fob"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_daa6b"]
 albedo_texture = ExtResource("2_7w7uo")
@@ -42,7 +43,15 @@ size = Vector3(1, 6, 4)
 [sub_resource type="BoxShape3D" id="BoxShape3D_x8gua"]
 size = Vector3(4, 1, 4)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_21fob"]
+size = Vector3(2, 4, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8ved2"]
+material = SubResource("StandardMaterial3D_8ved2")
+size = Vector3(2, 4, 1)
+
 [node name="Elevator" type="AnimatableBody3D" unique_id=1378690861]
+collision_layer = 2
 script = ExtResource("1_x8gua")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=920616053]
@@ -68,3 +77,35 @@ mesh = SubResource("BoxMesh_x8gua")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1300782271]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 1.5)
 shape = SubResource("BoxShape3D_x8gua")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=460319081]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 2.5, 2, 1.5)
+shape = SubResource("BoxShape3D_x8gua")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=17168927]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -2.5, 2, 1.5)
+shape = SubResource("BoxShape3D_x8gua")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="." unique_id=1145584878]
+transform = Transform3D(1.9106855e-15, 4.371139e-08, 1, 1, -4.371139e-08, 0, 4.371139e-08, 1, -4.371139e-08, 0, 2, 4)
+shape = SubResource("BoxShape3D_x8gua")
+
+[node name="CrankPoint" parent="." unique_id=497848279 instance=ExtResource("3_21fob")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 1.9, 1.5, 2)
+
+[node name="DoorLeft" type="CollisionShape3D" parent="." unique_id=448982513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2, 0)
+shape = SubResource("BoxShape3D_21fob")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DoorLeft" unique_id=140640139]
+mesh = SubResource("BoxMesh_8ved2")
+
+[node name="DoorRight" type="CollisionShape3D" parent="." unique_id=786131957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2, 0)
+shape = SubResource("BoxShape3D_21fob")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DoorRight" unique_id=428433423]
+mesh = SubResource("BoxMesh_8ved2")
+
+[connection signal="cranked" from="CrankPoint" to="." method="_on_crank_point_cranked"]
+[connection signal="maxed_out" from="CrankPoint" to="." method="_on_crank_point_maxed_out"]

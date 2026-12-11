@@ -14,6 +14,8 @@ func _ready() -> void:
 	original_pos = Vector2(h_offset, v_offset)
 	original_fov = fov
 
+	Events.cam_shake.connect(shake)
+
 
 func _process(dt: float) -> void:
 	h_offset = original_pos.x

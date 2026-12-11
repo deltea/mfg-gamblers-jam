@@ -12,8 +12,13 @@ config_version=5
 
 config/name="mfg gamblers jam"
 run/main_scene="uid://doiig2g7okvny"
-config/features=PackedStringArray("4.6", "GL Compatibility")
+config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Events="*uid://c8lsnb0kmtjou"
+RoomManager="*uid://dv05paqmvhl1e"
 
 [display]
 

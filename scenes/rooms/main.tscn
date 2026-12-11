@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dairnlxo7331s" path="res://scenes/elevator/elevator.tscn" id="3_oafy4"]
 [ext_resource type="Texture2D" uid="uid://c12rgicks8vt4" path="res://assets/textures/placeholder_textures/dark/texture_08.png" id="4_4pw6x"]
 [ext_resource type="PackedScene" uid="uid://j6rcm6qbqmlb" path="res://scenes/crank_point/crank_point.tscn" id="6_4pw6x"]
+[ext_resource type="PackedScene" uid="uid://doiig2g7okvny" path="res://scenes/rooms/level1.tscn" id="6_p63b6"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nqvqg"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -73,6 +74,7 @@ material = SubResource("StandardMaterial3D_i6j6h")
 
 [node name="Elevator" parent="." unique_id=1435485680 instance=ExtResource("3_oafy4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.5)
+target_scene = ExtResource("6_p63b6")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1761564416]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -6)
