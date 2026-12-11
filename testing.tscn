@@ -18,7 +18,7 @@ func _process(delta: float) -> void:
 	
 	
 	a_node.position = a.normalized()
-	b_node.position = b.normalized()
+	b_node.position = Vector3.DOWN * a_node.global_basis.inverse()
 	
 	var v1 = (a).normalized()
 	var v2 = (b).normalized()
@@ -42,17 +42,18 @@ c_node = NodePath("MeshInstance3D3")
 d_node = NodePath("MeshInstance3D4")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=187555549]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9846049, 0.17479488, 0)
+transform = Transform3D(-0.1971236, 0.46282834, 0.8642527, -0.032303344, -0.8841373, 0.46610907, 0.9798463, 0.06396278, 0.1892352, 0, 0, 0)
 mesh = SubResource("SphereMesh_dhcmq")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1262790766]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26953486, 0.26042145, -0.9271093)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46282807, 0.8841373, -0.06396283)
 mesh = SubResource("SphereMesh_dhcmq")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=84797759]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16611882, 0.93573344, 0.31113902)
+visible = false
 mesh = SubResource("SphereMesh_dhcmq")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=796068067]
-transform = Transform3D(-0.22679317, 0.26925364, 0.9360952, 0.74113625, -0.5759589, 0.34521076, 0.63198787, 0.77205205, -0.06892867, 0.5724647, 0.3484218, -0.74221724)
+transform = Transform3D(-0.22679317, 0.26925364, 0.9360952, 0.74113625, -0.5759589, 0.34521076, 0.63198787, 0.77205205, -0.06892867, 0, 0, 0)
+visible = false
 mesh = SubResource("SphereMesh_dhcmq")

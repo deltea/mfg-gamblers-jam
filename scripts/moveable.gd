@@ -14,4 +14,3 @@ func _process(_delta: float) -> void:
 
 	position = lerp(start_pos, end_pos, progress) + current_pos
 	#print(progress)
-

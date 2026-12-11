@@ -10,16 +10,22 @@ class_name Elevator extends Node3D
 
 
 func _ready() -> void:
-	crank_point.restriction = Vector2(0, PI * 2 * 2)
+	
+	if target_scene:
+		crank_point.restriction = Vector2(0, PI * 2 * 2)
+	else:
+		crank_point.restriction = Vector2.ZERO
 
 
-func _process(dt: float) -> void:
+func _process(_dt: float) -> void:
 	var progress = crank_point.total_rotation / (PI * 2)
 	door_left.position.x = 3 - progress
 	door_right.position.x = -3 + progress
 
 
 func _on_crank_point_maxed_out() -> void:
+	if not target_scene: return
+	
 	crank_point.restriction.x = PI * 2 * 2
 
 	Events.cam_shake.emit(0.005, 0.1)

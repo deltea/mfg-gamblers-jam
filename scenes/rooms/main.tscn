@@ -31,7 +31,7 @@ albedo_texture = ExtResource("4_4pw6x")
 uv1_triplanar = true
 uv1_world_triplanar = true
 
-[node name="Main" type="Node3D" unique_id=31864584]
+[node name="Main2" type="Node3D" unique_id=31864584]
 script = ExtResource("1_o3ccl")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=577246487]

@@ -10,7 +10,7 @@ signal maxed_out
 signal mined_out
 
 ## How much this point... doesn't wanna be cranked.
-@export_range(1.0, 15.0) var resistance := 4.0
+@export_range(1.0, 15.0) var resistance := 2.0
 
 ## Restricts the angle the point can be cranked in to one direction.
 ## Leave at 0 for no restriction.

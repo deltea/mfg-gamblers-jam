@@ -80,19 +80,20 @@ func update_inertia() -> void:
 	
 	if not _cranking: return
 	if not _player: return
+	if not _crank_point: return
 	
 	## A point in space representing the target rotation.
 	## Where the player's look direction intersects with a plane based
 	## on the current rotation.
-	var new_rot :Vector3 =  _plane.intersects_ray(_player.get_look_origin(), _player.get_look_dir())
+	var new_rot =  _plane.intersects_ray(_player.get_look_origin(), _player.get_look_dir())
 	
 	if new_rot:
 		
 		# Figure out the angle between the current rot and target rot.
-		var v1 = (new_rot - global_position).normalized()
-		var v2 = -global_basis.z.normalized()
-		var axis = v1.cross(v2).normalized()
-		var angle = acos(v1.dot(v2))
+		var v1 :Vector3 = (new_rot - global_position).normalized()
+		var v2 :Vector3 = -global_basis.z.normalized()
+		var axis := v1.cross(v2).normalized()
+		var angle := acos(v1.dot(v2))
 		
 		# The axis believes the angle is always negative, as it can be either
 		# +y or -y in relation to the crank. Fix this by comparing to the actual

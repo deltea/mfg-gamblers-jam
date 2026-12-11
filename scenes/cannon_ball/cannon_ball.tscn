@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://yckg72sbkl8k"]
+
+[ext_resource type="Script" uid="uid://dac3hswiox45c" path="res://scenes/cannon_ball/cannon_ball.gd" id="1_nvjdn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nvjdn"]
+albedo_color = Color(0.52156866, 0.17254902, 0.17254902, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_dhcmq"]
+material = SubResource("StandardMaterial3D_nvjdn")
+radius = 0.2
+height = 0.4
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_nyruy"]
+radius = 0.2
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_dhcmq"]
+radius = 0.21
+
+[node name="CannonBall" type="RigidBody3D" unique_id=171242468]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_nvjdn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=53057761]
+mesh = SubResource("SphereMesh_dhcmq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1378080942]
+shape = SubResource("SphereShape3D_nyruy")
+
+[node name="HitDetector" type="Area3D" parent="." unique_id=659157765]
+collision_layer = 0
+collision_mask = 10
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitDetector" unique_id=1429555530]
+shape = SubResource("SphereShape3D_dhcmq")
+
+[connection signal="body_entered" from="HitDetector" to="." method="_on_hit"]

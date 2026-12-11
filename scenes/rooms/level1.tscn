@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dairnlxo7331s" path="res://scenes/elevator/elevator.tscn" id="5_svwif"]
 [ext_resource type="PackedScene" uid="uid://j6rcm6qbqmlb" path="res://scenes/crank_point/crank_point.tscn" id="6_w1c7e"]
 [ext_resource type="PackedScene" uid="uid://dnw3ip0ijeovv" path="res://scenes/crankables/moveable.tscn" id="7_el85t"]
+[ext_resource type="PackedScene" uid="uid://1jaai2jm1maa" path="res://scenes/cannon/cannon.tscn" id="8_pum76"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nqvqg"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -104,7 +105,6 @@ restriction = Vector2(0, 6.283)
 
 [node name="CrankPoint6" parent="." unique_id=1858404588 instance=ExtResource("6_w1c7e")]
 transform = Transform3D(-3.3001185e-15, -7.54979e-08, 1, 1, -4.371139e-08, 4.2351647e-22, 4.371139e-08, 1, 7.54979e-08, -5.5, 1, 1.5)
-resistance = 2.0
 restriction = Vector2(0, 25.133)
 
 [node name="CrankPoint5" parent="." unique_id=109099297 instance=ExtResource("6_w1c7e")]
@@ -129,3 +129,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 use_collision = true
 size = Vector3(4, 1, 4)
 material = SubResource("StandardMaterial3D_el85t")
+
+[node name="Cannon" parent="." unique_id=2069129924 instance=ExtResource("8_pum76")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
