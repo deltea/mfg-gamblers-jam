@@ -13,8 +13,16 @@ height = 0.15
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dhcmq"]
 albedo_color = Color(0.14901961, 0.14901961, 0.14901961, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_daptx"]
+albedo_color = Color(0.8117647, 0.62352943, 0.62352943, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ncx8q"]
 albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nvjdn"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0, 0, 0.3647059)
 
 [node name="Cannon" type="Node3D" unique_id=2069129924]
 script = ExtResource("1_xgg2g")
@@ -57,7 +65,7 @@ resistance = 1.0
 restriction = Vector2(-4.713, 4.713)
 
 [node name="Vertical" parent="." unique_id=515369373 instance=ExtResource("1_4r05k")]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.65, 0.8, 0.2)
+transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 1.9106855e-15, 1, -1, 4.371139e-08, -4.371139e-08, -0.65, 0.8, 0.2)
 resistance = 1.0
 restriction = Vector2(-4.188, 0.315)
 
@@ -69,14 +77,19 @@ return_speed = 540.0
 
 [node name="Cannon" type="CSGSphere3D" parent="." unique_id=1845166139]
 transform = Transform3D(0.033716142, 0.9994314, 0, -0.9994314, 0.033716142, 0, 0, 0, 1, 0, 0.8, 0)
+use_collision = true
+collision_layer = 8
+collision_mask = 0
 radius = 0.3
 rings = 22
+material = SubResource("StandardMaterial3D_daptx")
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="Cannon" unique_id=1767911950]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 radius = 0.3
 height = 1.0
 sides = 12
+material = SubResource("StandardMaterial3D_daptx")
 
 [node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Cannon" unique_id=415439262]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1920929e-07, 0.6022949, 0)
@@ -97,5 +110,12 @@ transform = Transform3D(0.03371615, -0.9994316, 0, 0.9994316, 0.03371615, 0, 0, 
 script = ExtResource("3_p7cvk")
 scene = ExtResource("4_s14hi")
 spawn_velocity = Vector3(20, 0, 0)
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Cannon" unique_id=2055819743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1920929e-07, 2.1332343, 0)
+radius = 0.05
+height = 3.9012299
+sides = 22
+material = SubResource("StandardMaterial3D_nvjdn")
 
 [connection signal="maxed_out" from="Fire" to="Cannon/Spawner" method="spawn"]

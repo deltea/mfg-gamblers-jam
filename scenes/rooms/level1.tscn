@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://j6rcm6qbqmlb" path="res://scenes/crank_point/crank_point.tscn" id="6_w1c7e"]
 [ext_resource type="PackedScene" uid="uid://dnw3ip0ijeovv" path="res://scenes/crankables/moveable.tscn" id="7_el85t"]
 [ext_resource type="PackedScene" uid="uid://1jaai2jm1maa" path="res://scenes/cannon/cannon.tscn" id="8_pum76"]
+[ext_resource type="PackedScene" uid="uid://btod5d2b4v3ip" path="res://scenes/target/target.tscn" id="9_n4a3v"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nqvqg"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -131,4 +132,7 @@ size = Vector3(4, 1, 4)
 material = SubResource("StandardMaterial3D_el85t")
 
 [node name="Cannon" parent="." unique_id=2069129924 instance=ExtResource("8_pum76")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+transform = Transform3D(0.76883495, 0, 0.6394473, 0, 1, 0, -0.6394473, 0, 0.76883495, -1.6710536, 0, 4.452476)
+
+[node name="Target" parent="." unique_id=1933948289 instance=ExtResource("9_n4a3v")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.9498434, 3.4404507, 3.8967733)

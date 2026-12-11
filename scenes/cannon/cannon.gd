@@ -8,4 +8,4 @@ class_name Cannon extends Node3D
 @onready var cannon := $Cannon
 
 func _process(_delta: float) -> void:
-	cannon.rotation = Vector3(0.0, hori_crank.total_rotation / 3., vert_crank.total_rotation / 3.)
+	cannon.rotation = Vector3(0.0, -hori_crank.total_rotation / 3., vert_crank.total_rotation / 3.)
