@@ -15,6 +15,9 @@ func _ready() -> void:
 		crank_point.restriction = Vector2(0, PI * 2 * 2)
 	else:
 		crank_point.restriction = Vector2.ZERO
+	
+	door_left.show()
+	door_right.show()
 
 
 func _process(_dt: float) -> void:

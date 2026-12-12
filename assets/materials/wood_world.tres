@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://buc12lckccj66"]
+
+[ext_resource type="Texture2D" uid="uid://c1eeq3ncapyct" path="res://assets/textures/placeholder_textures/orange/texture_08.png" id="1_li01n"]
+
+[resource]
+albedo_texture = ExtResource("1_li01n")
+uv1_triplanar = true
+uv1_world_triplanar = true

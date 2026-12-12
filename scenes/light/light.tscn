@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://cg1fpl5socbls"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e65ym"]
+albedo_color = Color(0.078431375, 0.08627451, 0.14901961, 1)
+metallic = 0.75
+metallic_specular = 0.87
+roughness = 0.0
+
+[node name="Light" type="OmniLight3D" unique_id=237462265]
+light_color = Color(1, 0.78039217, 0.4, 1)
+light_energy = 0.5
+shadow_enabled = true
+omni_range = 12.0
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1735818779]
+size = Vector3(0.6, 0.6, 0.8)
+material = SubResource("StandardMaterial3D_e65ym")
+
+[node name="Light6" type="CSGBox3D" parent="CSGBox3D" unique_id=458919466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.052850366)
+operation = 2
+use_collision = true
+collision_layer = 16384
+collision_mask = 0
+size = Vector3(0.5, 0.5, 0.69429934)
+material = SubResource("StandardMaterial3D_e65ym")
+
+[node name="Light" type="CSGBox3D" parent="CSGBox3D" unique_id=1778304419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.36848414)
+use_collision = true
+collision_layer = 16384
+collision_mask = 0
+size = Vector3(0.49, 0.49, 0.0627622)
+material = SubResource("StandardMaterial3D_e65ym")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGBox3D/Light" unique_id=746216224]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.4322599e-08, -0.00042900443)
+operation = 2
+radius = 0.24
+height = 0.16586328
+sides = 18
+material = SubResource("StandardMaterial3D_e65ym")
+
+[node name="Light2" type="CSGBox3D" parent="CSGBox3D" unique_id=238605068]
+transform = Transform3D(-4.371139e-08, 0.8977929, 0.44041795, -1, -3.9243773e-08, -1.925128e-08, 0, -0.44041795, 0.8977929, 0.35539442, 0, 0.5460735)
+use_collision = true
+collision_layer = 16384
+collision_mask = 0
+size = Vector3(0.5, 0.041464843, 0.39990234)
+material = SubResource("StandardMaterial3D_e65ym")
+
+[node name="Light3" type="CSGBox3D" parent="CSGBox3D" unique_id=413655363]
+transform = Transform3D(1, 0, 0, 0, 0.8977929, 0.44041795, 0, -0.44041795, 0.8977929, 0, 0.35539442, 0.5460735)
+use_collision = true
+collision_layer = 16384
+collision_mask = 0
+size = Vector3(0.5, 0.041464843, 0.39990234)
+material = SubResource("StandardMaterial3D_e65ym")
+
+[node name="Light4" type="CSGBox3D" parent="CSGBox3D" unique_id=1935299835]
+transform = Transform3D(-4.371139e-08, -0.8977929, -0.44041795, 1, -3.9243773e-08, -1.925128e-08, 0, -0.44041795, 0.8977929, -0.35539442, 0, 0.5460735)
+use_collision = true
+collision_layer = 16384
+collision_mask = 0
+size = Vector3(0.5, 0.041464843, 0.39990234)
+material = SubResource("StandardMaterial3D_e65ym")
+
+[node name="Light5" type="CSGBox3D" parent="CSGBox3D" unique_id=834615277]
+transform = Transform3D(-1, 7.8487545e-08, 3.850256e-08, -8.742278e-08, -0.8977929, -0.44041795, 0, -0.44041795, 0.8977929, 3.106957e-08, -0.35539442, 0.5460735)
+use_collision = true
+collision_layer = 16384
+collision_mask = 0
+size = Vector3(0.5, 0.041464843, 0.39990234)
+material = SubResource("StandardMaterial3D_e65ym")

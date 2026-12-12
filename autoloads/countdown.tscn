@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dsu1q3afjimin"]
+
+[ext_resource type="Script" uid="uid://cow3ttw6vspl7" path="res://autoloads/countdown.gd" id="1_r25xj"]
+[ext_resource type="FontFile" uid="uid://tetl0qied666" path="res://assets/fonts/monogram.ttf" id="2_7ese7"]
+
+[node name="Countdown" type="CanvasLayer" unique_id=83114501]
+process_mode = 3
+layer = 13
+script = ExtResource("1_r25xj")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=95182046]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="Time" type="Label" parent="MarginContainer" unique_id=1152671585]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_scale = Vector2(2, 2)
+theme_override_fonts/font = ExtResource("2_7ese7")
+theme_override_font_sizes/font_size = 32
+text = "00:00"

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="mfg gamblers jam"
-run/main_scene="uid://doiig2g7okvny"
+run/main_scene="uid://cvxqos5bycxsx"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Events="*uid://c8lsnb0kmtjou"
 RoomManager="*uid://dv05paqmvhl1e"
+Countdown="*uid://dsu1q3afjimin"
 
 [display]
 
