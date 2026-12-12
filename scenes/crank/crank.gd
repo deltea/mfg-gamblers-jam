@@ -7,6 +7,7 @@ class_name Crank extends Node3D
 @export var release_distance := 2.5
 
 @onready var detection_collider :CollisionShape3D = $TurnDetector/CollisionShape3D
+@onready var turn_point :Node3D = $TurnPoint
 
 ## The crank point this crank is currently attached to.
 var _crank_point :CrankPoint
@@ -22,9 +23,6 @@ var _cranking := false:
 			_crank_point.inertia = 0
 		_cranking = to
 var _player :Player
-
-func _ready() -> void:
-	Events.reset.connect(detach)
 
 # Returns whether this crank is attached to a given CrankPoint.
 func is_attached(to :CrankPoint = null) -> bool:
@@ -92,8 +90,8 @@ func update_inertia() -> void:
 	if not _crank_point: return
 	
 	# Update the plane.
-	if _plane.get_center() != global_position:
-		_plane = Plane(global_basis.y, global_position)
+	if _plane.get_center() != turn_point.global_position:
+		_plane = Plane(global_basis.y, turn_point.global_position)
 	
 	## A point in space representing the target rotation.
 	## Where the player's look direction intersects with a plane based
@@ -103,7 +101,7 @@ func update_inertia() -> void:
 	if new_rot:
 		
 		# Figure out the angle between the current rot and target rot.
-		var v1 :Vector3 = (new_rot - global_position).normalized()
+		var v1 :Vector3 = (new_rot - turn_point.global_position).normalized()
 		var v2 :Vector3 = -global_basis.z.normalized()
 		var axis := v1.cross(v2).normalized()
 		var angle := acos(v1.dot(v2))

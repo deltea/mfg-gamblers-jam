@@ -28,6 +28,19 @@ size = Vector3(0.1, 0.5, 0.1)
 [sub_resource type="SphereShape3D" id="SphereShape3D_dhcmq"]
 radius = 0.15
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_onw7v"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.07058824)
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 3.66
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ck78r"]
+material = SubResource("StandardMaterial3D_onw7v")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 0.17
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7haqe"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_dhcmq"]
@@ -66,13 +79,18 @@ transform = Transform3D(-2.3421729e-08, 3.690674e-08, -1, 0.84432787, 0.5358267,
 mesh = SubResource("BoxMesh_p63b6")
 
 [node name="TurnDetector" type="Area3D" parent="." unique_id=881437564]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.272, -0.353)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25641418, -0.36038277)
 collision_layer = 4
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TurnDetector" unique_id=1410852366]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07391012, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04766026, 0)
 shape = SubResource("SphereShape3D_dhcmq")
+
+[node name="Indicator" type="MeshInstance3D" parent="TurnDetector" unique_id=767881821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.037362635, 0)
+visible = false
+mesh = SubResource("CylinderMesh_ck78r")
 
 [node name="Indicator" type="MeshInstance3D" parent="." unique_id=2004869399]
 mesh = SubResource("SphereMesh_dhcmq")
@@ -85,3 +103,8 @@ mesh = SubResource("SphereMesh_qn80o")
 
 [node name="Indicator4" type="MeshInstance3D" parent="." unique_id=1922138442]
 mesh = SubResource("SphereMesh_dhcmq")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2000693278]
+
+[node name="TurnPoint" type="Node3D" parent="." unique_id=1641408524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30232602, 0)

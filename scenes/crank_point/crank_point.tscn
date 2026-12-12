@@ -2,11 +2,26 @@
 
 [ext_resource type="Script" uid="uid://dy5fhoefateab" path="res://scenes/crank_point/crank_point.gd" id="1_vh4ir"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uy657"]
+albedo_color = Color(0.6313726, 0.6313726, 0.6313726, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_dhcmq"]
+material = SubResource("StandardMaterial3D_uy657")
 size = Vector3(0.1, 0.20136718, 0.1)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_l2hhy"]
 radius = 0.14
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_onw7v"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.07058824)
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 3.66
+
+[sub_resource type="BoxMesh" id="BoxMesh_vh4ir"]
+material = SubResource("StandardMaterial3D_onw7v")
+size = Vector3(0.15, 0.21, 0.15)
 
 [node name="CrankPoint" type="Marker3D" unique_id=497848279]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
@@ -22,3 +37,8 @@ collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AttachDetector" unique_id=992550513]
 shape = SubResource("SphereShape3D_l2hhy")
+
+[node name="Indicator" type="MeshInstance3D" parent="AttachDetector" unique_id=975089673]
+transform = Transform3D(0.70710677, 1.2802767e-08, -0.7071067, 1.2802769e-08, 0.9999999, 3.0908616e-08, 0.7071067, -3.0908616e-08, 0.70710677, 0, -0.050683618, 0)
+visible = false
+mesh = SubResource("BoxMesh_vh4ir")

@@ -7,7 +7,11 @@ class_name Target extends LogicPiece
 var _deactivate_timer := 0.0
 
 ## Whether this target has been hit.
-var hit := false
+var hit := false:
+	set(to):
+		hit = to
+		_recalculate()
+
 
 func calculate_state() -> bool:
 	return hit
@@ -23,10 +27,9 @@ func _process(delta: float) -> void:
 		
 		if _deactivate_timer <= 0:
 			hit = false
-	
 
 func hit_target() -> void:
 	
 	hit = true
 	
-	_recalculate()
+	_deactivate_timer = deactivate_delay

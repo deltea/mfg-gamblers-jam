@@ -12,7 +12,7 @@
 [ext_resource type="Environment" uid="uid://b3c200b05vns7" path="res://assets/resources/environment.tres" id="9_xh27j"]
 [ext_resource type="Script" uid="uid://b4uwj8erxo3ow" path="res://scripts/death_zone.gd" id="11_da1tx"]
 [ext_resource type="PackedScene" uid="uid://dairnlxo7331s" path="res://scenes/elevator/elevator.tscn" id="12_kqs55"]
-[ext_resource type="PackedScene" uid="uid://doiig2g7okvny" path="res://scenes/rooms/level1.tscn" id="13_iuxl0"]
+[ext_resource type="PackedScene" uid="uid://bvqa48xbl68mq" path="res://scenes/rooms/cannons.tscn" id="13_iuxl0"]
 
 [sub_resource type="GDScript" id="GDScript_dhcmq"]
 script/source = "extends Node
@@ -401,6 +401,6 @@ omni_range = 29.737
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1245444333]
 environment = ExtResource("9_xh27j")
 
-[node name="Elevator" parent="." unique_id=1378690861 instance=ExtResource("12_kqs55")]
+[node name="Elevator" parent="WorldEnvironment" unique_id=1378690861 instance=ExtResource("12_kqs55")]
 transform = Transform3D(-0.8554064, 0, -0.5179574, 0, 1, 0, 0.5179574, 0, -0.8554064, 23.218288, 9.589552, -65.85487)
 target_scene = ExtResource("13_iuxl0")

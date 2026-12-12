@@ -34,6 +34,4 @@ func respawn(body :Node3D) -> void:
 	
 	if body is Player and respawn_point:
 		
-		body.global_position = respawn_point.global_position
-		
-		Events.reset.emit()
+		RoomManager.respawn(respawn_point.global_position)

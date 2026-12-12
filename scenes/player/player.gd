@@ -5,11 +5,11 @@ const MOUSE_SENS = 4.0
 const CRANK_MOUSE_SENS = 2.0
 const DECELERATION = 100.0
 const ACCELERATION = 100.0
-const JUMP_HEIGHT = 0.8
-const GRAVITY = 15.0
+const JUMP_HEIGHT = 1.8
+const GRAVITY = 20.0
 
 var WALK_SPEED = 4.0
-var RUN_SPEED = 8.0
+var RUN_SPEED = 6.0
 var MAX_SPEED = 0.0
 
 const CRANK_SCENE := preload("uid://41kbsiavpcjv")
@@ -30,6 +30,9 @@ func _ready() -> void:
 	# Set up the crank.
 	crank = CRANK_SCENE.instantiate()
 	crank.on_interaction(self, false)
+	
+	if RoomManager.respawn_position != Vector3.INF:
+		global_position = RoomManager.respawn_position
 
 
 func _physics_process(dt: float) -> void:
@@ -104,6 +107,7 @@ func _input(event: InputEvent) -> void:
 
 # Some neat info about what the player's looking at.
 var looking_at :Node # The node currently being looked at.
+var look_indicator :Node3D
 var interactee :Node # The node currently being interacted with.
 
 func update_looking_at() -> void:
@@ -112,6 +116,14 @@ func update_looking_at() -> void:
 		# Figure out where it collides.
 		looking_at = ray.get_collider()
 		
+		if look_indicator:
+			look_indicator.hide()
+		
+		for node in looking_at.get_children():
+			if node is MeshInstance3D:
+				look_indicator = node
+		look_indicator.show()
+		
 		# Search up the tree for a node w/ a script; 
 		# that's the actual thing to notify.
 		while looking_at.get_script() == null and looking_at.get_parent() != null:
@@ -119,6 +131,9 @@ func update_looking_at() -> void:
 		
 	else:
 		looking_at = null
+		if look_indicator:
+			look_indicator.hide()
+			look_indicator = null
 	
 	interact_indicator.can_interact = looking_at != null and interactee == null
 
