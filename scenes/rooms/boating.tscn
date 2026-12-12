@@ -1,0 +1,1165 @@
+[gd_scene format=3 uid="uid://bpsdewhh55qtg"]
+
+[ext_resource type="PackedScene" uid="uid://18os3cql81k8" path="res://scenes/boat/boat.tscn" id="1_hcnr3"]
+[ext_resource type="Script" uid="uid://b4uwj8erxo3ow" path="res://scripts/death_zone.gd" id="1_lmccb"]
+[ext_resource type="PackedScene" uid="uid://dd3bwf66hkitg" path="res://scenes/player/player.tscn" id="2_t81ey"]
+[ext_resource type="PackedScene" uid="uid://dairnlxo7331s" path="res://scenes/elevator/elevator.tscn" id="3_6okn8"]
+[ext_resource type="Material" uid="uid://d36kw7gmsgucp" path="res://assets/materials/wood_local.tres" id="4_beo26"]
+[ext_resource type="Material" uid="uid://drcip0nmb11u3" path="res://assets/materials/tile_local.tres" id="5_lmccb"]
+[ext_resource type="PackedScene" uid="uid://j6rcm6qbqmlb" path="res://scenes/crank_point/crank_point.tscn" id="7_nl55o"]
+[ext_resource type="PackedScene" uid="uid://cg1fpl5socbls" path="res://scenes/light/light.tscn" id="8_5anit"]
+[ext_resource type="Script" uid="uid://cqdbhpjvkmvu0" path="res://scripts/moveable.gd" id="8_nl55o"]
+
+[sub_resource type="Shader" id="Shader_u4muc"]
+code = "shader_type spatial;
+render_mode unshaded;
+
+uniform float amplitude = 0.5;
+uniform vec2 frequency;
+uniform vec2 speed;
+
+void vertex() {
+	// Called for every vertex the material is visible on.
+	
+	vec2 t = TIME * speed;
+	vec2 f = frequency * vec2(VERTEX.x, VERTEX.z);
+	
+	VERTEX.y += amplitude * (sin(t.x + f.x) + cos(t.y + f.y));
+}
+
+void fragment() {
+	
+	ALBEDO = vec3(0.0, 0.0, 0.0);
+	ALPHA = 0.8;
+	// Called for every pixel the material is visible on.
+}
+
+//void light() {
+//	// Called for every pixel for every light affecting the material.
+//	// Uncomment to replace the default light processing function with this one.
+//}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ncx8q"]
+render_priority = 0
+shader = SubResource("Shader_u4muc")
+shader_parameter/amplitude = 0.15
+shader_parameter/frequency = Vector2(0.2, 0.18)
+shader_parameter/speed = Vector2(1, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_dhcmq"]
+material = SubResource("ShaderMaterial_ncx8q")
+size = Vector2(250, 250)
+subdivide_width = 160
+subdivide_depth = 160
+
+[node name="Node3D" type="Node3D" unique_id=662450175]
+
+[node name="Water" type="MeshInstance3D" parent="." unique_id=760934947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.648206, -57)
+mesh = SubResource("PlaneMesh_dhcmq")
+
+[node name="DeathZone" type="CSGBox3D" parent="Water" unique_id=386375183 node_paths=PackedStringArray("respawn_point")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.1333091, 0)
+visible = false
+size = Vector3(250, 5, 250)
+script = ExtResource("1_lmccb")
+respawn_point = NodePath("../RespawnPoint")
+metadata/_custom_type_script = "uid://b4uwj8erxo3ow"
+
+[node name="RespawnPoint" type="Marker3D" parent="Water" unique_id=1475884160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.648206, 63)
+
+[node name="Boat" parent="." unique_id=1633580790 instance=ExtResource("1_hcnr3")]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 3.6138265, -0.31976473, 1.2963252)
+
+[node name="Player" parent="." unique_id=1891115328 instance=ExtResource("2_t81ey")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1336904, 8.071266)
+
+[node name="Elevator" parent="." unique_id=1378690861 instance=ExtResource("3_6okn8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02731514, 0.23043942, 6.333703)
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Elevator" unique_id=209816640]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.749115, -24.362612, 4.2217317)
+radius = 0.197
+height = 48.830322
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Elevator" unique_id=1792305575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.653514, -24.362612, -0.14859343)
+radius = 0.197
+height = 48.830322
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="Elevator" unique_id=1876173205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6181912, -24.362612, -0.025677681)
+radius = 0.197
+height = 48.830322
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="Elevator" unique_id=1332237004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6045341, -24.362612, 4.1124744)
+radius = 0.197
+height = 48.830322
+material = ExtResource("4_beo26")
+
+[node name="Section1" type="Node3D" parent="." unique_id=470125578]
+
+[node name="Dock" type="CSGBox3D" parent="Section1" unique_id=820912949]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.404731, 0, 2.0546427)
+use_collision = true
+collision_layer = 2
+size = Vector3(7.4229736, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Section1/Dock" unique_id=890637651]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.4596624, 0, 1.4047309)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Section1/Dock" unique_id=783001565]
+transform = Transform3D(-0.05939416, 0, 0.9982346, 0, 1, 0, -0.9982346, 0, -0.05939416, 2.7909632, 0, 1.4047309)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Section1/Dock" unique_id=814280248]
+transform = Transform3D(0.10467377, 0, 0.9945066, 0, 1, 0, -0.9945066, 0, 0.10467377, 2.06218, 0, 1.4047309)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Section1/Dock" unique_id=1004884863]
+transform = Transform3D(0.088594176, 0, 0.9960678, 0, 1, 0, -0.9960678, 0, 0.088594176, 1.3658447, 0, 1.404731)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Section1/Dock" unique_id=723129443]
+transform = Transform3D(-0.036095735, 0, 0.99934834, 0, 1, 0, -0.99934834, 0, -0.036095735, 0.67681646, 0, 1.404731)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Section1/Dock" unique_id=440438344]
+transform = Transform3D(0.17325272, 0, 0.9848774, 0, 1, 0, -0.9848774, 0, 0.17325272, 0.008117199, 0, 1.404731)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Section1/Dock" unique_id=36256966]
+transform = Transform3D(0.12313774, 0, 0.99238956, 0, 1, 0, -0.99238956, 0, 0.12313774, -0.72066593, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Section1/Dock" unique_id=463733184]
+transform = Transform3D(-0.065383635, 0, 0.9978602, 0, 1, 0, -0.9978602, 0, -0.065383635, -1.4170012, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Section1/Dock" unique_id=801570957]
+transform = Transform3D(-0.0087329075, 0, 0.99996185, 0, 1, 0, -0.99996185, 0, -0.0087329075, -1.9893053, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Section1/Dock" unique_id=453328192]
+transform = Transform3D(0.0781827, 0, 0.99693906, 0, 1, 0, -0.99693906, 0, 0.0781827, -2.7180884, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Section1/Dock" unique_id=1231132162]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.4144237, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Section1/Dock" unique_id=2132905887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3841858e-07, 0, 2.7294714)
+use_collision = true
+collision_layer = 2
+size = Vector3(7.4229736, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Section1/Dock" unique_id=1636776170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.494112, -24.362612, 5.9604645e-07)
+radius = 0.197
+height = 48.830322
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Section1/Dock" unique_id=306179294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.494112, -24.362612, 2.7057748)
+radius = 0.197
+height = 48.830322
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Section1/Dock" unique_id=1807860350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.47295, -24.362612, 2.7057748)
+radius = 0.197
+height = 48.830322
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Section1/Dock" unique_id=115569809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.47295, -24.362612, 0.015137672)
+radius = 0.197
+height = 48.830322
+material = ExtResource("4_beo26")
+
+[node name="Island2" type="CSGBox3D" parent="Section1" unique_id=1562318092]
+transform = Transform3D(0.2489417, 0, 0.96851844, 0, 1, 0, -0.96851844, 0, 0.2489417, 27.720587, -15.5, -2.8003082)
+use_collision = true
+collision_layer = 2
+size = Vector3(20, 41, 20)
+material = ExtResource("5_lmccb")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Section1/Island2" unique_id=1491473073]
+transform = Transform3D(0.8660254, -0.5, 0, 0.5, 0.8660254, 0, 0, 0, 1, 10.5, 20, 0)
+operation = 2
+size = Vector3(3, 4, 21)
+material = ExtResource("5_lmccb")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Section1/Island2" unique_id=918776889]
+transform = Transform3D(-3.7855173e-08, 2.1855694e-08, -1, 0.5, 0.8660254, 0, 0.8660254, -0.5, -4.371139e-08, 0, 20, 10.5)
+operation = 2
+size = Vector3(3, 4, 21)
+material = ExtResource("5_lmccb")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Section1/Island2" unique_id=2056128114]
+transform = Transform3D(-3.7855173e-08, 2.1855694e-08, 1, 0.5, 0.8660254, 0, -0.8660254, 0.5, -4.371139e-08, 0, 20, -10.5)
+operation = 2
+size = Vector3(3, 4, 21)
+material = ExtResource("5_lmccb")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Section1/Island2" unique_id=1132985856]
+transform = Transform3D(-3.0908616e-08, 3.0908616e-08, -0.99999994, 0.7071067, 0.7071067, 0, 0.7071067, -0.7071067, -4.3711385e-08, -8.916687, 19.12415, 8.668864)
+operation = 2
+size = Vector3(3, 7, 3)
+material = ExtResource("5_lmccb")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Section1/Island2" unique_id=1848436047]
+transform = Transform3D(-0.70710665, 0.70710665, 8.742276e-08, 0.70710665, 0.70710665, 0, -6.1817225e-08, 6.1817225e-08, -0.9999999, -6.004999, 21.714, -1.9490666)
+operation = 2
+size = Vector3(3, 7, 3)
+material = ExtResource("5_lmccb")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Section1/Island2" unique_id=2071160714]
+transform = Transform3D(8.881784e-16, 4.371138e-08, -0.99999994, 0.9999999, 0, 0, 0, -0.9999999, -4.3711385e-08, -8.916687, 19.68358, 3.6688647)
+operation = 2
+size = Vector3(3, 15, 3)
+material = ExtResource("5_lmccb")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Section1/Island2" unique_id=855415578]
+transform = Transform3D(8.881784e-16, 4.371138e-08, -0.99999994, 0.9999999, 0, 0, 0, -0.9999999, -4.3711385e-08, -8.916687, 17.15261, 1.668865)
+operation = 2
+size = Vector3(3, 3, 3)
+material = ExtResource("5_lmccb")
+
+[node name="Dock3" type="CSGBox3D" parent="Section1/Island2" unique_id=670226382]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -6.2448807, 15.5, 12.971932)
+use_collision = true
+collision_layer = 2
+size = Vector3(7.4229736, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Section1/Island2/Dock3" unique_id=1645883976]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.4596624, 0, 1.4047309)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Section1/Island2/Dock3" unique_id=449584912]
+transform = Transform3D(-0.05939416, 0, 0.9982346, 0, 1, 0, -0.9982346, 0, -0.05939416, 2.7909632, 0, 1.4047309)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Section1/Island2/Dock3" unique_id=424870203]
+transform = Transform3D(0.10467377, 0, 0.9945066, 0, 1, 0, -0.9945066, 0, 0.10467377, 2.06218, 0, 1.4047309)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Section1/Island2/Dock3" unique_id=1397475997]
+transform = Transform3D(0.088594176, 0, 0.9960678, 0, 1, 0, -0.9960678, 0, 0.088594176, 1.3658447, 0, 1.404731)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Section1/Island2/Dock3" unique_id=1382531323]
+transform = Transform3D(-0.036095735, 0, 0.99934834, 0, 1, 0, -0.99934834, 0, -0.036095735, 0.67681646, 0, 1.404731)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Section1/Island2/Dock3" unique_id=1514413706]
+transform = Transform3D(0.17325272, 0, 0.9848774, 0, 1, 0, -0.9848774, 0, 0.17325272, 0.008117199, 0, 1.404731)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Section1/Island2/Dock3" unique_id=2104023648]
+transform = Transform3D(0.12313774, 0, 0.99238956, 0, 1, 0, -0.99238956, 0, 0.12313774, -0.72066593, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Section1/Island2/Dock3" unique_id=949318500]
+transform = Transform3D(-0.065383635, 0, 0.9978602, 0, 1, 0, -0.9978602, 0, -0.065383635, -1.4170012, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Section1/Island2/Dock3" unique_id=1522010437]
+transform = Transform3D(-0.0087329075, 0, 0.99996185, 0, 1, 0, -0.99996185, 0, -0.0087329075, -1.9893053, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Section1/Island2/Dock3" unique_id=572369496]
+transform = Transform3D(0.0781827, 0, 0.99693906, 0, 1, 0, -0.99693906, 0, 0.0781827, -2.7180884, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Section1/Island2/Dock3" unique_id=1669991270]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.4144237, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Section1/Island2/Dock3" unique_id=1021045361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3841858e-07, 0, 2.7294714)
+use_collision = true
+collision_layer = 2
+size = Vector3(7.4229736, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Section1/Island2/Dock3" unique_id=347247063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.494112, -24.362612, 5.9604645e-07)
+radius = 0.197
+height = 48.830322
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Section1/Island2/Dock3" unique_id=421326488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.494112, -24.362612, 2.7057748)
+radius = 0.197
+height = 48.830322
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Section1/Island2/Dock3" unique_id=1042073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.47295, -24.362612, 2.7057748)
+radius = 0.197
+height = 48.830322
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Section1/Island2/Dock3" unique_id=285546147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.47295, -24.362612, 0.015137672)
+radius = 0.197
+height = 48.830322
+material = ExtResource("4_beo26")
+
+[node name="Dock4" type="CSGBox3D" parent="Section1/Island2" unique_id=1129989204]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -12.935852, 15.5, 9.514097)
+use_collision = true
+collision_layer = 2
+size = Vector3(7.4229736, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Section1/Island2/Dock4" unique_id=1981632450]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.4596624, 0, 1.4047309)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Section1/Island2/Dock4" unique_id=1146548782]
+transform = Transform3D(-0.05939416, 0, 0.9982346, 0, 1, 0, -0.9982346, 0, -0.05939416, 2.7909632, 0, 1.4047309)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Section1/Island2/Dock4" unique_id=528194827]
+transform = Transform3D(0.10467377, 0, 0.9945066, 0, 1, 0, -0.9945066, 0, 0.10467377, 2.06218, 0, 1.4047309)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Section1/Island2/Dock4" unique_id=111839932]
+transform = Transform3D(0.088594176, 0, 0.9960678, 0, 1, 0, -0.9960678, 0, 0.088594176, 1.3658447, 0, 1.404731)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Section1/Island2/Dock4" unique_id=105979292]
+transform = Transform3D(-0.036095735, 0, 0.99934834, 0, 1, 0, -0.99934834, 0, -0.036095735, 0.67681646, 0, 1.404731)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Section1/Island2/Dock4" unique_id=192341385]
+transform = Transform3D(0.17325272, 0, 0.9848774, 0, 1, 0, -0.9848774, 0, 0.17325272, 0.008117199, 0, 1.404731)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Section1/Island2/Dock4" unique_id=1784784833]
+transform = Transform3D(0.12313774, 0, 0.99238956, 0, 1, 0, -0.99238956, 0, 0.12313774, -0.72066593, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Section1/Island2/Dock4" unique_id=790876071]
+transform = Transform3D(-0.065383635, 0, 0.9978602, 0, 1, 0, -0.9978602, 0, -0.065383635, -1.4170012, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Section1/Island2/Dock4" unique_id=1594828783]
+transform = Transform3D(-0.0087329075, 0, 0.99996185, 0, 1, 0, -0.99996185, 0, -0.0087329075, -1.9893053, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Section1/Island2/Dock4" unique_id=1342505465]
+transform = Transform3D(0.0781827, 0, 0.99693906, 0, 1, 0, -0.99693906, 0, 0.0781827, -2.7180884, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Section1/Island2/Dock4" unique_id=1796447982]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.4144237, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Section1/Island2/Dock4" unique_id=243730360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3841858e-07, 0, 2.7294714)
+use_collision = true
+collision_layer = 2
+size = Vector3(7.4229736, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Section1/Island2/Dock4" unique_id=2105218992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.494112, -24.362612, 5.9604645e-07)
+radius = 0.197
+height = 48.830322
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Section1/Island2/Dock4" unique_id=552417983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.494112, -24.362612, 2.7057748)
+radius = 0.197
+height = 48.830322
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Section1/Island2/Dock4" unique_id=1744354738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.47295, -24.362612, 2.7057748)
+radius = 0.197
+height = 48.830322
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Section1/Island2/Dock4" unique_id=1701258628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.47295, -24.362612, 0.015137672)
+radius = 0.197
+height = 48.830322
+material = ExtResource("4_beo26")
+
+[node name="Dock5" type="CSGBox3D" parent="Section1/Island2" unique_id=524216374]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -12.935852, 15.5, 2.5140972)
+use_collision = true
+collision_layer = 2
+size = Vector3(7.4229736, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Section1/Island2/Dock5" unique_id=436699032]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.4596624, 0, 1.4047309)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Section1/Island2/Dock5" unique_id=2101739278]
+transform = Transform3D(-0.05939416, 0, 0.9982346, 0, 1, 0, -0.9982346, 0, -0.05939416, 2.7909632, 0, 1.4047309)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Section1/Island2/Dock5" unique_id=1433246363]
+transform = Transform3D(0.10467377, 0, 0.9945066, 0, 1, 0, -0.9945066, 0, 0.10467377, 2.06218, 0, 1.4047309)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Section1/Island2/Dock5" unique_id=584179339]
+transform = Transform3D(0.088594176, 0, 0.9960678, 0, 1, 0, -0.9960678, 0, 0.088594176, 1.3658447, 0, 1.404731)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Section1/Island2/Dock5" unique_id=1045746657]
+transform = Transform3D(-0.036095735, 0, 0.99934834, 0, 1, 0, -0.99934834, 0, -0.036095735, 0.67681646, 0, 1.404731)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Section1/Island2/Dock5" unique_id=973522592]
+transform = Transform3D(0.17325272, 0, 0.9848774, 0, 1, 0, -0.9848774, 0, 0.17325272, 0.008117199, 0, 1.404731)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Section1/Island2/Dock5" unique_id=1584085123]
+transform = Transform3D(0.12313774, 0, 0.99238956, 0, 1, 0, -0.99238956, 0, 0.12313774, -0.72066593, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Section1/Island2/Dock5" unique_id=2105514145]
+transform = Transform3D(-0.065383635, 0, 0.9978602, 0, 1, 0, -0.9978602, 0, -0.065383635, -1.4170012, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Section1/Island2/Dock5" unique_id=10630079]
+transform = Transform3D(-0.0087329075, 0, 0.99996185, 0, 1, 0, -0.99996185, 0, -0.0087329075, -1.9893053, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Section1/Island2/Dock5" unique_id=1543297992]
+transform = Transform3D(0.0781827, 0, 0.99693906, 0, 1, 0, -0.99693906, 0, 0.0781827, -2.7180884, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Section1/Island2/Dock5" unique_id=1962960935]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.4144237, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Section1/Island2/Dock5" unique_id=297486671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3841858e-07, 0, 2.7294714)
+use_collision = true
+collision_layer = 2
+size = Vector3(7.4229736, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Section1/Island2/Dock5" unique_id=1765618490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.494112, -24.362612, 5.9604645e-07)
+radius = 0.197
+height = 48.830322
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Section1/Island2/Dock5" unique_id=1199290387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.494112, -24.362612, 2.7057748)
+radius = 0.197
+height = 48.830322
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Section1/Island2/Dock5" unique_id=579824817]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.47295, -24.362612, 2.7057748)
+radius = 0.197
+height = 48.830322
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Section1/Island2/Dock5" unique_id=1550124015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.47295, -24.362612, 0.015137672)
+radius = 0.197
+height = 48.830322
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Section1/Island2" unique_id=607890886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.661471, 20.514267, -2.745678)
+radius = 5.0
+height = 0.1
+sides = 18
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Section1/Island2/CSGCylinder3D" unique_id=1919344079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.58834887, 0, 5.0738487)
+radius = 5.0
+height = 0.1
+sides = 18
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Section1/Island2/CSGCylinder3D" unique_id=1221127434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.227105, 0, 6.9422398)
+radius = 3.4
+height = 0.1
+sides = 18
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Section1/Island2" unique_id=1391545602]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 6.6337485, 20.50969, -6.9359913)
+use_collision = true
+collision_layer = 2
+size = Vector3(1, 2, 0.3)
+material = ExtResource("4_beo26")
+
+[node name="CrankPoint" parent="Section1/Island2/CSGBox3D9" unique_id=497848279 instance=ExtResource("7_nl55o")]
+transform = Transform3D(-4.3711385e-08, 4.371139e-08, 1, 1, 0, 4.371139e-08, 0, 1, -4.371139e-08, 0, 0.6264365, 0.20224959)
+ratchet_direction = 1
+restriction = Vector2(0, 6.283)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Section1/Island2/CSGBox3D9" unique_id=2142259824]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.03874445, 1.6935737e-09)
+operation = 1
+radius = 0.955
+sides = 22
+material = ExtResource("4_beo26")
+
+[node name="Light" parent="Section1/Island2" unique_id=237462265 instance=ExtResource("8_5anit")]
+transform = Transform3D(0.8447638, -0.47680345, 0.2429662, 7.450581e-09, -0.4540242, -0.8909895, 0.5351394, 0.7526757, -0.38354322, 1.5271492, 27.94389, -2.4107347)
+omni_range = 15.254
+
+[node name="Light2" parent="Section1/Island2" unique_id=370449020 instance=ExtResource("8_5anit")]
+transform = Transform3D(0.97573894, 0.2087005, -0.06616389, 1.117587e-08, -0.3022048, -0.953243, -0.21893732, 0.93011636, -0.29487297, -1.2237196, 29.701204, 6.444231)
+omni_range = 20.239
+
+[node name="Light3" parent="Section1/Island2" unique_id=1213349423 instance=ExtResource("8_5anit")]
+transform = Transform3D(0.5967982, 0.5879496, 0.5460286, 0.7102714, -0.07051128, -0.7003875, -0.37329143, 0.80581844, -0.45968473, -13.86577, 22.701204, 10.5955105)
+omni_range = 15.254
+
+[node name="Island1" type="CSGBox3D" parent="Section1" unique_id=1148067352]
+transform = Transform3D(0.9815605, 0, 0.19115165, 0, 1, 0, -0.19115165, 0, 0.9815605, -28.272963, -15.5, -8.921465)
+use_collision = true
+collision_layer = 2
+size = Vector3(20, 41, 20)
+material = ExtResource("5_lmccb")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Section1/Island1" unique_id=339554904]
+transform = Transform3D(0.8660254, -0.5, 0, 0.5, 0.8660254, 0, 0, 0, 1, 10.5, 20, 0)
+operation = 2
+size = Vector3(3, 4, 21)
+material = ExtResource("5_lmccb")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Section1/Island1" unique_id=1364124684]
+transform = Transform3D(-3.7855173e-08, 2.1855694e-08, -1, 0.5, 0.8660254, 0, 0.8660254, -0.5, -4.371139e-08, 0, 20, 10.5)
+operation = 2
+size = Vector3(3, 4, 21)
+material = ExtResource("5_lmccb")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Section1/Island1" unique_id=1945102849]
+transform = Transform3D(-0.8660254, 0.5, -8.742278e-08, 0.5, 0.8660254, 0, 7.5710346e-08, -4.371139e-08, -1, -10.5, 20, 0)
+operation = 2
+size = Vector3(3, 4, 21)
+material = ExtResource("5_lmccb")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Section1/Island1" unique_id=2119721555]
+transform = Transform3D(-3.7855173e-08, 2.1855694e-08, 1, 0.5, 0.8660254, 0, -0.8660254, 0.5, -4.371139e-08, 0, 20, -10.5)
+operation = 2
+size = Vector3(3, 4, 21)
+material = ExtResource("5_lmccb")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Section1/Island1" unique_id=622025229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 18, 4.5)
+operation = 2
+size = Vector3(3, 4, 4)
+material = ExtResource("5_lmccb")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Section1/Island1" unique_id=1652299749]
+transform = Transform3D(0.49999997, -0.86602545, 0, 0.86602545, 0.49999997, 0, 0, 0, 1, 5.0529995, 20.299, 4.5)
+operation = 2
+size = Vector3(4.4718018, 9.427216, 4)
+material = ExtResource("5_lmccb")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Section1/Island1" unique_id=1584994819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0887642, 20.514267, -3.348298)
+radius = 5.0
+height = 0.1
+sides = 18
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Section1/Island1/CSGCylinder3D" unique_id=703972886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.0928974, 0, 1.6996794)
+radius = 4.5
+height = 0.1
+sides = 18
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Section1/Island1/CSGCylinder3D" unique_id=389847194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.884882, 0, 6.6857376)
+radius = 3.4
+height = 0.1
+sides = 18
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Section1/Island1" unique_id=1660648765]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 5.739092, 20.665918, -5.957554)
+use_collision = true
+collision_layer = 2
+size = Vector3(1, 2, 0.3)
+material = ExtResource("4_beo26")
+
+[node name="CrankPoint" parent="Section1/Island1/CSGBox3D7" unique_id=327852836 instance=ExtResource("7_nl55o")]
+transform = Transform3D(-4.3711385e-08, 4.371139e-08, 1, 1, 0, 4.371139e-08, 0, 1, -4.371139e-08, 0, 0.6264365, 0.20224959)
+ratchet_direction = 1
+restriction = Vector2(0, 6.283)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Section1/Island1/CSGBox3D7" unique_id=572159975]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.03874445, 1.6935737e-09)
+operation = 1
+radius = 0.955
+sides = 22
+material = ExtResource("4_beo26")
+
+[node name="Dock2" type="CSGBox3D" parent="Section1/Island1" unique_id=31507413]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 12.919872, 15.786451, 5.350234)
+use_collision = true
+collision_layer = 2
+size = Vector3(7.4229736, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Section1/Island1/Dock2" unique_id=1345721513]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.4596624, 0, 1.4047309)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Section1/Island1/Dock2" unique_id=1476320499]
+transform = Transform3D(-0.05939416, 0, 0.9982346, 0, 1, 0, -0.9982346, 0, -0.05939416, 2.7909632, 0, 1.4047309)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Section1/Island1/Dock2" unique_id=556330179]
+transform = Transform3D(0.10467377, 0, 0.9945066, 0, 1, 0, -0.9945066, 0, 0.10467377, 2.06218, 0, 1.4047309)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Section1/Island1/Dock2" unique_id=2015849661]
+transform = Transform3D(0.088594176, 0, 0.9960678, 0, 1, 0, -0.9960678, 0, 0.088594176, 1.3658447, 0, 1.404731)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Section1/Island1/Dock2" unique_id=1604078714]
+transform = Transform3D(-0.036095735, 0, 0.99934834, 0, 1, 0, -0.99934834, 0, -0.036095735, 0.67681646, 0, 1.404731)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Section1/Island1/Dock2" unique_id=137219066]
+transform = Transform3D(0.17325272, 0, 0.9848774, 0, 1, 0, -0.9848774, 0, 0.17325272, 0.008117199, 0, 1.404731)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Section1/Island1/Dock2" unique_id=459570471]
+transform = Transform3D(0.12313774, 0, 0.99238956, 0, 1, 0, -0.99238956, 0, 0.12313774, -0.72066593, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Section1/Island1/Dock2" unique_id=1021063311]
+transform = Transform3D(-0.065383635, 0, 0.9978602, 0, 1, 0, -0.9978602, 0, -0.065383635, -1.4170012, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Section1/Island1/Dock2" unique_id=1096334851]
+transform = Transform3D(-0.0087329075, 0, 0.99996185, 0, 1, 0, -0.99996185, 0, -0.0087329075, -1.9893053, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Section1/Island1/Dock2" unique_id=68215231]
+transform = Transform3D(0.0781827, 0, 0.99693906, 0, 1, 0, -0.99693906, 0, 0.0781827, -2.7180884, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Section1/Island1/Dock2" unique_id=1362353772]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.4144237, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Section1/Island1/Dock2" unique_id=1196628329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3841858e-07, 0, 2.7294714)
+use_collision = true
+collision_layer = 2
+size = Vector3(7.4229736, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Section1/Island1/Dock2" unique_id=1142161979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.494112, -24.362612, 5.9604645e-07)
+radius = 0.197
+height = 48.830322
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Section1/Island1/Dock2" unique_id=488827199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.494112, -24.362612, 2.7057748)
+radius = 0.197
+height = 48.830322
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Section1/Island1/Dock2" unique_id=265150045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.47295, -24.362612, 2.7057748)
+radius = 0.197
+height = 48.830322
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Section1/Island1/Dock2" unique_id=1022472331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.47295, -24.362612, 0.015137672)
+radius = 0.197
+height = 48.830322
+material = ExtResource("4_beo26")
+
+[node name="Light4" parent="Section1/Island1" unique_id=1423400138 instance=ExtResource("8_5anit")]
+transform = Transform3D(0.73409355, -0.60502505, 0.3083045, 1.0811015e-08, -0.4540241, -0.89098936, 0.6790484, 0.65406936, -0.33329612, 1.5271492, 27.94389, -2.4107342)
+omni_range = 15.254
+
+[node name="Light5" parent="Section1/Island1" unique_id=783783081 instance=ExtResource("8_5anit")]
+transform = Transform3D(-0.6850091, -0.64911664, 0.33077225, 3.7423394e-08, -0.45402417, -0.8909894, 0.7285346, -0.6103358, 0.31101066, -6.7116947, 26.726639, 0.42601871)
+omni_range = 15.254
+
+[node name="Light6" parent="Section1/Island1" unique_id=715401225 instance=ExtResource("8_5anit")]
+transform = Transform3D(-0.88067496, -0.18907225, -0.43435425, 0.43180043, 0.056714024, -0.90018433, 0.19483364, -0.98032415, 0.03169471, 14.962606, 24.86351, 6.3551545)
+omni_range = 15.254
+
+[node name="MoveablePlatform" type="Node3D" parent="Section1" unique_id=829276832 node_paths=PackedStringArray("crank_point")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -32.209625)
+script = ExtResource("8_nl55o")
+crank_point = NodePath("../Island1/CSGBox3D7/CrankPoint")
+end_pos = Vector3(0, -5, 0)
+metadata/_custom_type_script = "uid://cqdbhpjvkmvu0"
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Section1/MoveablePlatform" unique_id=1262563671]
+transform = Transform3D(0.9848077, 0, -0.17364818, 0, 1, 0, 0.17364818, 0, 0.9848077, 0, 0, 0)
+use_collision = true
+collision_layer = 2
+size = Vector3(7, 5, 0.5)
+material = ExtResource("4_beo26")
+
+[node name="MoveablePlatform2" type="Node3D" parent="Section1" unique_id=419495487 node_paths=PackedStringArray("crank_point")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34479582, 0, -34.31801)
+script = ExtResource("8_nl55o")
+crank_point = NodePath("../Island2/CSGBox3D9/CrankPoint")
+end_pos = Vector3(0, -5, 0)
+metadata/_custom_type_script = "uid://cqdbhpjvkmvu0"
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Section1/MoveablePlatform2" unique_id=1316029886]
+transform = Transform3D(0.9848077, 0, -0.17364818, 0, 1, 0, 0.17364818, 0, 0.9848077, 0, 0, 0)
+use_collision = true
+collision_layer = 2
+size = Vector3(7, 5, 0.5)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Section1" unique_id=462080866]
+transform = Transform3D(0.9848077, 0, -0.17364818, 0, 1, 0, 0.17364818, 0, 0.9848077, -26.082285, -1.6194801, -37.94682)
+use_collision = true
+collision_layer = 2
+size = Vector3(47.090088, 9.59, 0.59)
+material = ExtResource("5_lmccb")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Section1/CSGBox3D" unique_id=603208975]
+transform = Transform3D(1, 0, -1.4901161e-08, 0, 1, 0, 1.4901161e-08, 0, 1, 23.154709, 0, 3.8146973e-06)
+size = Vector3(1, 11, 3)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Section1/CSGBox3D" unique_id=1196932307]
+transform = Transform3D(1, 0, -1.4901161e-08, 0, 1, 0, 1.4901161e-08, 0, 1, 30.045046, 0, 0)
+size = Vector3(1, 11, 3)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Section1/CSGBox3D" unique_id=1286319051]
+transform = Transform3D(1, 0, -1.4901161e-08, 0, 1, 0, 1.4901161e-08, 0, 1, 49.546448, 0, 3.8146973e-06)
+size = Vector3(40, 9.59, 0.59)
+material = ExtResource("5_lmccb")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Section1/CSGBox3D" unique_id=874651433]
+transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 78.43294, 0, 5.2136307)
+size = Vector3(21, 9.59, 0.59)
+material = ExtResource("5_lmccb")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Section1/CSGBox3D" unique_id=1993057288]
+transform = Transform3D(0.1275095, 0, -0.9918373, 0, 1, 0, 0.9918373, 0, 0.1275095, 88.754524, 0, 23.955408)
+size = Vector3(28, 9.59, 0.59)
+material = ExtResource("5_lmccb")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Section1/CSGBox3D" unique_id=947284895]
+transform = Transform3D(-0.611172, 0, -0.7914977, 0, 1, 0, 0.7914977, 0, -0.611172, 82.198265, 0, 48.34711)
+size = Vector3(28, 9.59, 0.59)
+material = ExtResource("5_lmccb")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Section1/CSGBox3D" unique_id=1991127226]
+transform = Transform3D(-0.9969554, 0, -0.07797296, 0, 1, 0, 0.07797296, 0, -0.9969554, 47.859493, 0, 61.493336)
+size = Vector3(52.59778, 9.59, 0.59)
+material = ExtResource("5_lmccb")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Section1/CSGBox3D" unique_id=1725696254]
+transform = Transform3D(-0.949731, 0, -0.31306678, 0, 1, 0, 0.31306678, 0, -0.949731, 7.0934906, 0, 68.474915)
+size = Vector3(32.08026, 9.59, 0.59)
+material = ExtResource("5_lmccb")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Section1/CSGBox3D" unique_id=1511854068]
+transform = Transform3D(-0.99100685, 0, 0.13381056, 0, 1, 0, -0.13381056, 0, -0.99100685, -23.885693, 0, 71.27899)
+size = Vector3(32.08026, 9.59, 0.59)
+material = ExtResource("5_lmccb")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Section1/CSGBox3D" unique_id=1716605053]
+transform = Transform3D(-0.63764775, -0.0028095674, 0.7703228, -0.0038125026, 0.99999267, 0.00049136777, -0.7703183, -0.002623539, -0.6376538, -50.432907, -0.19756222, 57.08493)
+size = Vector3(32.58261, 9.59, 0.59)
+material = ExtResource("5_lmccb")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Section1/CSGBox3D" unique_id=1526796479]
+transform = Transform3D(0.32008645, -0.0028095678, 0.9473841, -0.0015862135, 0.99999267, 0.003501506, -0.94738674, -0.002623539, 0.32007968, -55.214867, -0.19851983, 30.327229)
+size = Vector3(32.08026, 9.59, 0.59)
+material = ExtResource("5_lmccb")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Section1/CSGBox3D" unique_id=1027496087]
+transform = Transform3D(0.87503976, -0.0028095678, 0.4840427, 0.0011885691, 0.9999927, 0.0036556697, -0.4840492, -0.002623539, 0.8750367, -36.939995, -0.19851983, 7.6216564)
+size = Vector3(31.781296, 9.59, 0.59)
+material = ExtResource("5_lmccb")
+
+[node name="Light6" parent="Section1" unique_id=145813643 instance=ExtResource("8_5anit")]
+transform = Transform3D(0.21800749, 0.9537445, 0.20698875, 0.52336305, 0.06476569, -0.849645, -0.8237499, 0.29355916, -0.48503512, -2.0424786, 10.86351, -24.623804)
+light_energy = 0.6
+omni_range = 117.253
+
+[node name="Light7" parent="Section1" unique_id=976281964 instance=ExtResource("8_5anit")]
+transform = Transform3D(0.21800753, 0.9537445, 0.20698874, 0.59896475, 0.03669592, -0.79993415, -0.77052844, 0.2983707, -0.56325936, 0.84246254, 5.2020245, 5.0687723)
+light_energy = 0.4
+omni_range = 116.983
+
+[node name="Section2" type="Node3D" parent="." unique_id=1450085301]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Section2" unique_id=701951092]
+transform = Transform3D(0.80798495, 0, 0.5892031, 0, 1, 0, -0.5892031, 0, 0.80798495, -24.463552, -11, -56.61026)
+size = Vector3(10, 36, 10)
+material = ExtResource("5_lmccb")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Section2/CSGBox3D" unique_id=128810498]
+transform = Transform3D(0.8660254, -0.5, 0, 0.5, 0.8660254, 0, 0, 0, 1, 5.25, 17.567, 0)
+operation = 2
+size = Vector3(2, 3, 11.205811)
+material = ExtResource("5_lmccb")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Section2/CSGBox3D" unique_id=2077554884]
+transform = Transform3D(0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0, 1, -5.25, 17.567, 0)
+operation = 2
+size = Vector3(2, 3, 11.205811)
+material = ExtResource("5_lmccb")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Section2/CSGBox3D" unique_id=680276026]
+transform = Transform3D(-3.7855173e-08, -2.1855694e-08, 1, -0.5, 0.8660254, 0, -0.8660254, -0.5, -4.371139e-08, 0, 17.567, 5.25)
+operation = 2
+size = Vector3(2, 3, 11.205811)
+material = ExtResource("5_lmccb")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Section2/CSGBox3D" unique_id=1881725701]
+transform = Transform3D(-3.7855173e-08, -2.1855694e-08, -1, -0.5, 0.8660254, 0, 0.8660254, 0.5, -4.371139e-08, 0, 17.567, -5.25)
+operation = 2
+size = Vector3(2, 3, 11.205811)
+material = ExtResource("5_lmccb")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Section2/CSGBox3D" unique_id=1917375938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.722046e-06, 14.204533, 4.0438614)
+operation = 2
+size = Vector3(2, 8, 2)
+material = ExtResource("5_lmccb")
+
+[node name="MoveablePlatform" type="Node3D" parent="Section2/CSGBox3D" unique_id=1756929182 node_paths=PackedStringArray("crank_point")]
+script = ExtResource("8_nl55o")
+crank_point = NodePath("CSGBox3D5/CSGBox3D7/CrankPoint")
+end_pos = Vector3(0, 7.25, 0)
+metadata/_custom_type_script = "uid://cqdbhpjvkmvu0"
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Section2/CSGBox3D/MoveablePlatform" unique_id=1662935203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.722046e-06, 10.463322, 4.0438614)
+operation = 2
+size = Vector3(2, 0.5175781, 2)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Section2/CSGBox3D/MoveablePlatform/CSGBox3D5" unique_id=907668912]
+transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, -0.99999994, 0.39888126, 4.3711385e-08)
+use_collision = true
+collision_layer = 2
+size = Vector3(1, 2, 0.3)
+material = ExtResource("4_beo26")
+
+[node name="CrankPoint" parent="Section2/CSGBox3D/MoveablePlatform/CSGBox3D5/CSGBox3D7" unique_id=1676731085 instance=ExtResource("7_nl55o")]
+transform = Transform3D(-4.3711385e-08, 4.371139e-08, 1, 1, 0, 4.371139e-08, 0, 1, -4.371139e-08, 0, 0.6264365, 0.20224959)
+ratchet_direction = 1
+restriction = Vector2(0, 6.283)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Section2/CSGBox3D/MoveablePlatform/CSGBox3D5/CSGBox3D7" unique_id=1402015296]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.03874445, 1.6935737e-09)
+operation = 1
+radius = 0.955
+sides = 22
+material = ExtResource("4_beo26")
+
+[node name="Dock2" type="CSGBox3D" parent="Section2/CSGBox3D" unique_id=1597825695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3015467, 10.511321, 5.3711276)
+use_collision = true
+collision_layer = 2
+size = Vector3(7.4229736, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Section2/CSGBox3D/Dock2" unique_id=1101774028]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.4596624, 0, 1.4047309)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Section2/CSGBox3D/Dock2" unique_id=1718889681]
+transform = Transform3D(-0.05939416, 0, 0.9982346, 0, 1, 0, -0.9982346, 0, -0.05939416, 2.7909632, 0, 1.4047309)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Section2/CSGBox3D/Dock2" unique_id=8734600]
+transform = Transform3D(0.10467377, 0, 0.9945066, 0, 1, 0, -0.9945066, 0, 0.10467377, 2.06218, 0, 1.4047309)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Section2/CSGBox3D/Dock2" unique_id=1147191747]
+transform = Transform3D(0.088594176, 0, 0.9960678, 0, 1, 0, -0.9960678, 0, 0.088594176, 1.3658447, 0, 1.404731)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Section2/CSGBox3D/Dock2" unique_id=704999534]
+transform = Transform3D(-0.036095735, 0, 0.99934834, 0, 1, 0, -0.99934834, 0, -0.036095735, 0.67681646, 0, 1.404731)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Section2/CSGBox3D/Dock2" unique_id=955716177]
+transform = Transform3D(0.17325272, 0, 0.9848774, 0, 1, 0, -0.9848774, 0, 0.17325272, 0.008117199, 0, 1.404731)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Section2/CSGBox3D/Dock2" unique_id=1786693249]
+transform = Transform3D(0.12313774, 0, 0.99238956, 0, 1, 0, -0.99238956, 0, 0.12313774, -0.72066593, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Section2/CSGBox3D/Dock2" unique_id=589010645]
+transform = Transform3D(-0.065383635, 0, 0.9978602, 0, 1, 0, -0.9978602, 0, -0.065383635, -1.4170012, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Section2/CSGBox3D/Dock2" unique_id=1795072687]
+transform = Transform3D(-0.0087329075, 0, 0.99996185, 0, 1, 0, -0.99996185, 0, -0.0087329075, -1.9893053, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Section2/CSGBox3D/Dock2" unique_id=457188829]
+transform = Transform3D(0.0781827, 0, 0.99693906, 0, 1, 0, -0.99693906, 0, 0.0781827, -2.7180884, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Section2/CSGBox3D/Dock2" unique_id=2102879005]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.4144237, 0, 1.4047312)
+use_collision = true
+collision_layer = 2
+size = Vector3(3, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Section2/CSGBox3D/Dock2" unique_id=1903047443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3841858e-07, 0, 2.7294714)
+use_collision = true
+collision_layer = 2
+size = Vector3(7.4229736, 0.325, 0.3881836)
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Section2/CSGBox3D/Dock2" unique_id=1645740640]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.494112, -24.362612, 5.9604645e-07)
+radius = 0.197
+height = 48.830322
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Section2/CSGBox3D/Dock2" unique_id=2146080134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.494112, -24.362612, 2.7057748)
+radius = 0.197
+height = 48.830322
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Section2/CSGBox3D/Dock2" unique_id=1123053422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.47295, -24.362612, 2.7057748)
+radius = 0.197
+height = 48.830322
+material = ExtResource("4_beo26")
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Section2/CSGBox3D/Dock2" unique_id=617475672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.47295, -24.362612, 0.015137672)
+radius = 0.197
+height = 48.830322
+material = ExtResource("4_beo26")

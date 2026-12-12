@@ -21,6 +21,9 @@ signal mined_out
 ## The min and max restrictions for how far this crank goes.
 @export var restriction := Vector2(-INF, INF)
 
+## If this close to 0, just go to zero.
+@export var zero_margin := 0.0
+
 ## How fast this crank returns to zero, in radians/second,
 ## ignoring resistance.
 @export var return_speed := 0.0
@@ -34,6 +37,8 @@ var total_rotation := 0.0
 
 
 func _process(delta: float) -> void:
+	
+	
 	if inertia != 0:
 		
 		# If there's a rachet, restrict for it.
@@ -63,6 +68,9 @@ func _process(delta: float) -> void:
 		inertia -= this_angle
 		
 		cranked.emit(this_angle)
+	elif abs(total_rotation) <= zero_margin:
+		rotate(basis.y, total_rotation)
+		total_rotation = 0.0
 	
 	if not held and return_speed > 0:
 		inertia = -sign(total_rotation) * return_speed * resistance * delta
