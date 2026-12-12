@@ -2,6 +2,7 @@ class_name Player extends CharacterBody3D
 
 
 const MOUSE_SENS = 4.0
+const CRANK_MOUSE_SENS = 2.0
 const DECELERATION = 100.0
 const ACCELERATION = 100.0
 const JUMP_HEIGHT = 0.8
@@ -91,8 +92,11 @@ func _input(event: InputEvent) -> void:
 
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		if event is InputEventMouseMotion:
-			rotate_y(-event.relative.x * MOUSE_SENS * 0.002)
-			head.rotate_x(-event.relative.y * MOUSE_SENS * 0.002)
+			
+			var mouse_sens := MOUSE_SENS if not (crank and crank._cranking) else CRANK_MOUSE_SENS
+			
+			rotate_y(-event.relative.x * mouse_sens * 0.002)
+			head.rotate_x(-event.relative.y * mouse_sens * 0.002)
 			head.rotation.x = clamp(head.rotation.x, deg_to_rad(-90), deg_to_rad(90))
 	
 	

@@ -5,7 +5,9 @@ class_name Cannon extends Node3D
 @onready var vert_crank :CrankPoint = $Vertical
 @onready var fire_crank :CrankPoint = $Fire
 
-@onready var cannon := $Cannon
+@onready var cannon :Node3D = $Cannon
+
+@onready var initial_rot := cannon.rotation
 
 func _process(_delta: float) -> void:
-	cannon.rotation = Vector3(0.0, -hori_crank.total_rotation / 3., vert_crank.total_rotation / 3.)
+	cannon.rotation = Vector3(0.0, initial_rot.y - hori_crank.total_rotation, initial_rot.z + vert_crank.total_rotation / 3.)
