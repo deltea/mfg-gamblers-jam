@@ -32,6 +32,14 @@ var inertia :float
 ## A sum of the amount this crank point has been rotated.
 var total_rotation := 0.0
 
+func _ready() -> void:
+	# Reset on reset.
+	Events.reset.connect(
+		func(): 
+			rotate(basis.y, total_rotation)
+			total_rotation = 0
+	)
+
 func _process(delta: float) -> void:
 	if inertia != 0:
 		

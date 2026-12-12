@@ -12,7 +12,9 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	
 	## Inverse lerp from the restriction to figure out progress.
-	var progress = (crank_point.total_rotation - crank_point.restriction.x) / (crank_point.restriction.y - crank_point.restriction.x)
-
+	var progress = clampf((crank_point.total_rotation - crank_point.restriction.x) / (crank_point.restriction.y - crank_point.restriction.x), 0.0, 1.0)
+	
+	
+	
 	position = lerp(start_pos, end_pos, progress) + current_pos
 	#print(progress)

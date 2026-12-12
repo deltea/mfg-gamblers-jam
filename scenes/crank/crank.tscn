@@ -75,17 +75,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07391012, 0)
 shape = SubResource("SphereShape3D_dhcmq")
 
 [node name="Indicator" type="MeshInstance3D" parent="." unique_id=2004869399]
-visible = false
 mesh = SubResource("SphereMesh_dhcmq")
 
 [node name="Indicator2" type="MeshInstance3D" parent="." unique_id=1886986858]
-visible = false
 mesh = SubResource("SphereMesh_onw7v")
 
 [node name="Indicator3" type="MeshInstance3D" parent="." unique_id=1404993015]
-visible = false
 mesh = SubResource("SphereMesh_qn80o")
 
 [node name="Indicator4" type="MeshInstance3D" parent="." unique_id=1922138442]
-visible = false
 mesh = SubResource("SphereMesh_dhcmq")

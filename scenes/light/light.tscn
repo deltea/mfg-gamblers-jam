@@ -1,10 +1,18 @@
 [gd_scene format=3 uid="uid://cg1fpl5socbls"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e65ym"]
-albedo_color = Color(0.078431375, 0.08627451, 0.14901961, 1)
-metallic = 0.75
-metallic_specular = 0.87
+albedo_color = Color(0.28627452, 0.29411766, 0.32941177, 1)
+metallic = 0.28
+metallic_specular = 0.17
 roughness = 0.0
+emission_energy_multiplier = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_50ewd"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.25490198)
+emission_enabled = true
+emission = Color(1, 0.78039217, 0.4, 1)
+emission_energy_multiplier = 6.64
 
 [node name="Light" type="OmniLight3D" unique_id=237462265]
 light_color = Color(1, 0.78039217, 0.4, 1)
@@ -72,3 +80,10 @@ collision_layer = 16384
 collision_mask = 0
 size = Vector3(0.5, 0.041464843, 0.39990234)
 material = SubResource("StandardMaterial3D_e65ym")
+
+[node name="Node3D" type="Node3D" parent="CSGBox3D" unique_id=468157513]
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGBox3D/Node3D" unique_id=1560279556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0029296875, 0.0021896362, 0.31486827)
+size = Vector3(0.47802734, 0.47032166, 0.10108594)
+material = SubResource("StandardMaterial3D_50ewd")

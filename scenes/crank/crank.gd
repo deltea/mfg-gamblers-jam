@@ -6,6 +6,8 @@ class_name Crank extends Node3D
 ## How far the player can crank the crank from.
 @export var release_distance := 2.5
 
+@onready var detection_collider :CollisionShape3D = $TurnDetector/CollisionShape3D
+
 ## The crank point this crank is currently attached to.
 var _crank_point :CrankPoint
 
@@ -17,8 +19,12 @@ var _cranking := false:
 	set(to):
 		if _crank_point:
 			_crank_point.held = to
+			_crank_point.inertia = 0
 		_cranking = to
 var _player :Player
+
+func _ready() -> void:
+	Events.reset.connect(detach)
 
 # Returns whether this crank is attached to a given CrankPoint.
 func is_attached(to :CrankPoint = null) -> bool:
@@ -45,13 +51,16 @@ func attach(to :CrankPoint) -> void:
 	global_transform = to.global_transform
 	show()
 	
-	# Update the plane.
-	_plane = Plane(global_basis.y, global_position)
+	detection_collider.disabled = false
 
 func detach() -> void:
 	
+	if not _crank_point: return
+	
 	_crank_point.held = false
 	_crank_point = null
+	
+	detection_collider.disabled = true
 	
 	hide()
 
@@ -82,6 +91,10 @@ func update_inertia() -> void:
 	if not _player: return
 	if not _crank_point: return
 	
+	# Update the plane.
+	if _plane.get_center() != global_position:
+		_plane = Plane(global_basis.y, global_position)
+	
 	## A point in space representing the target rotation.
 	## Where the player's look direction intersects with a plane based
 	## on the current rotation.
@@ -97,8 +110,10 @@ func update_inertia() -> void:
 		
 		# The axis believes the angle is always negative, as it can be either
 		# +y or -y in relation to the crank. Fix this by comparing to the actual
-		# basis, and flip the sign if they're inequal to regain the sign information
-		var direction := 1.0 if axis.is_equal_approx(global_basis.y) else -1.0
+		# basis, and flip the sign if they're inequal to regain the sign information.
+		# We can make this check *really* rough, since failing has a dist of ~2.0,
+		# and succeeding has a dist of ~0.0
+		var direction := 1.0 if axis.distance_to(global_basis.y) < 1.0 else -1.0
 		
 		# Pass off the angle to the crank point.
 		_crank_point.inertia = angle * direction
