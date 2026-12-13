@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://j6rcm6qbqmlb" path="res://scenes/crank_point/crank_point.tscn" id="7_nl55o"]
 [ext_resource type="PackedScene" uid="uid://cg1fpl5socbls" path="res://scenes/light/light.tscn" id="8_5anit"]
 [ext_resource type="Script" uid="uid://cqdbhpjvkmvu0" path="res://scripts/moveable.gd" id="8_nl55o"]
+[ext_resource type="PackedScene" uid="uid://b70wkiqv2oti7" path="res://scenes/rooms/ending.tscn" id="10_g2mnm"]
 [ext_resource type="Material" uid="uid://ddohheg4djhcn" path="res://assets/materials/tile_world.tres" id="10_multv"]
 
 [sub_resource type="Shader" id="Shader_u4muc"]
@@ -1382,6 +1383,7 @@ omni_range = 15.254
 
 [node name="Elevator2" parent="Section2/EndIsland" unique_id=309590152 instance=ExtResource("3_6okn8")]
 transform = Transform3D(-4.4703484e-08, 0, 1, 0, 1, 0, -1, 0, -4.4703484e-08, 0, 13.671, 0)
+target_scene = ExtResource("10_g2mnm")
 
 [node name="MoveablePlatform" type="Node3D" parent="Section2/EndIsland" unique_id=677545137 node_paths=PackedStringArray("crank_point")]
 transform = Transform3D(-0.16991517, 0, 0.9854587, 0, 1, 0, -0.9854587, 0, -0.16991517, -8.049694, 13.872317, 0.36444855)

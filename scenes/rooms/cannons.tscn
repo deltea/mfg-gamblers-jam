@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://btod5d2b4v3ip" path="res://scenes/target/target.tscn" id="11_w42ar"]
 [ext_resource type="PackedScene" uid="uid://1jaai2jm1maa" path="res://scenes/cannon/cannon.tscn" id="12_dnkxw"]
 [ext_resource type="Script" uid="uid://c4v0fsy7l3rrv" path="res://scenes/path/continuous_path.gd" id="13_dnkxw"]
+[ext_resource type="PackedScene" uid="uid://bpsdewhh55qtg" path="res://scenes/rooms/boating.tscn" id="14_1iwbt"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_dhcmq"]
 material = ExtResource("10_3t0h4")
@@ -867,7 +868,7 @@ transform = Transform3D(0.9999918, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999136, 0, 
 rotation_mode = 0
 
 [node name="ContinuousPath" type="Path3D" parent="Section4/ContinuousPath/PathFollow3D/ContinuousPath3/PathFollow3D" unique_id=1641172527 node_paths=PackedStringArray("components")]
-transform = Transform3D(1, 0, 0, 0, 0.9994507, 0, 0, 0, 0.9994507, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 0.9994254, 0, 0, 0, 0.9994254, 0, 0, 0)
 curve = SubResource("Curve3D_1iwbt")
 script = ExtResource("13_dnkxw")
 acceleration = 30.0
@@ -884,7 +885,7 @@ transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, 0)
 rotation_mode = 0
 
 [node name="AnimatableBody3D" type="AnimatableBody3D" parent="Section4/ContinuousPath/PathFollow3D/ContinuousPath3/PathFollow3D/ContinuousPath/PathFollow3D" unique_id=1224070813]
-transform = Transform3D(1.0000206, -1.3026347e-06, -2.733906e-06, 1.3025774e-06, 0.99994785, 7.104804e-07, 2.7337362e-06, -7.105023e-07, 0.9999466, 0, 0, 0)
+transform = Transform3D(1.0000248, -1.3026387e-06, -2.733922e-06, 1.3025758e-06, 0.99994475, 7.1047924e-07, 2.7337328e-06, -7.1050135e-07, 0.9999458, 0, 0, 0)
 collision_layer = 2
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Section4/ContinuousPath/PathFollow3D/ContinuousPath3/PathFollow3D/ContinuousPath/PathFollow3D/AnimatableBody3D" unique_id=364083521]
@@ -950,6 +951,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.924116, 25.032917, 6.35849
 
 [node name="Elevator" parent="Section4" unique_id=1896811609 instance=ExtResource("2_pbab3")]
 transform = Transform3D(2.9802322e-08, 0, -1, 0, 1, 0, 1, 0, 2.9802322e-08, -135.1074, 25.828705, -20.343376)
+target_scene = ExtResource("14_1iwbt")
 
 [node name="Light2" parent="Section4" unique_id=1075972238 instance=ExtResource("9_mpvfg")]
 transform = Transform3D(0.86598116, 0.017457005, -0.499772, -0.49989384, 0.0031896494, -0.86608094, -0.013525079, 0.99984264, 0.011488822, 0.06742358, 33.63708, 5.3667536)

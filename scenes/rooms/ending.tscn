@@ -1,0 +1,213 @@
+[gd_scene format=3 uid="uid://b70wkiqv2oti7"]
+
+[ext_resource type="Script" uid="uid://bqtahvnsfjwxa" path="res://scenes/camera/camera.gd" id="1_3p773"]
+[ext_resource type="Material" uid="uid://drcip0nmb11u3" path="res://assets/materials/tile_local.tres" id="2_lei0k"]
+[ext_resource type="FontFile" uid="uid://tetl0qied666" path="res://assets/fonts/monogram.ttf" id="3_0hbt0"]
+[ext_resource type="Material" uid="uid://d36kw7gmsgucp" path="res://assets/materials/wood_local.tres" id="4_sd68a"]
+
+[sub_resource type="GDScript" id="GDScript_dhcmq"]
+script/source = "extends Node
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	Countdown.stop()
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mr1p8"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0)
+
+[sub_resource type="GDScript" id="GDScript_ncx8q"]
+script/source = "extends RigidBody3D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _physics_process(delta: float) -> void:
+	
+	if randf() > 0.95:
+		apply_impulse(rand_vector() * 1.3)
+		apply_torque_impulse(rand_vector() * 1.3)
+	
+	
+func rand_vector() -> Vector3:
+	var vec := Vector3(randf(), randf(), randf())
+	vec -= Vector3.ONE * 0.5
+	vec *= 2
+	return vec.normalized()
+"
+
+[sub_resource type="BoxMesh" id="BoxMesh_dhcmq"]
+material = ExtResource("4_sd68a")
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_caphg"]
+points = PackedVector3Array(0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="GDScript" id="GDScript_cv4rg"]
+script/source = "extends Node3D
+
+@export var t :Node3D
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	
+	
+	if t:
+		look_at(t.global_position)
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e65ym"]
+albedo_color = Color(0.28627452, 0.29411766, 0.32941177, 1)
+metallic = 0.28
+metallic_specular = 0.17
+roughness = 0.0
+emission_energy_multiplier = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_50ewd"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.25490198)
+emission_enabled = true
+emission = Color(1, 0.78039217, 0.4, 1)
+emission_energy_multiplier = 6.64
+
+[node name="Ending" type="Node3D" unique_id=1094800112]
+script = SubResource("GDScript_dhcmq")
+
+[node name="Camera" type="Camera3D" parent="." unique_id=1137683385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+script = ExtResource("1_3p773")
+metadata/_custom_type_script = "uid://bqtahvnsfjwxa"
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=643788263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -7)
+use_collision = true
+collision_layer = 2
+size = Vector3(10, 5, 9)
+material = ExtResource("2_lei0k")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGBox3D" unique_id=767623735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+operation = 2
+size = Vector3(9, 4, 7)
+material = ExtResource("2_lei0k")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGBox3D" unique_id=953039174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.4262085)
+size = Vector3(9, 4, 0.14758301)
+material = SubResource("StandardMaterial3D_mr1p8")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1728191383]
+
+[node name="CSGBox3D2" type="RigidBody3D" parent="." unique_id=25866503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.6460853, -4.7425723)
+collision_mask = 2
+script = SubResource("GDScript_ncx8q")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CSGBox3D2" unique_id=218125573]
+mesh = SubResource("BoxMesh_dhcmq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D2" unique_id=1910199728]
+shape = SubResource("ConvexPolygonShape3D_caphg")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1743093029]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=435437386]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -114.0
+offset_top = 76.0
+offset_right = 114.0
+offset_bottom = 102.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_0hbt0")
+theme_override_font_sizes/font_size = 32
+text = "Thanks For Playing!"
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1538729162 node_paths=PackedStringArray("t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25388923, 0.03580427)
+script = SubResource("GDScript_cv4rg")
+t = NodePath("../CSGBox3D2")
+
+[node name="Light" type="OmniLight3D" parent="Node3D" unique_id=237462265]
+transform = Transform3D(1, 0, 0, 0, -0.9999999, 8.742277e-08, 0, -8.742277e-08, -0.9999999, 0, 0, 0.09637576)
+light_color = Color(1, 0.78039217, 0.4, 1)
+light_energy = 0.5
+shadow_enabled = true
+omni_range = 4096.0
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Node3D/Light" unique_id=1735818779]
+size = Vector3(0.6, 0.6, 0.8)
+material = SubResource("StandardMaterial3D_e65ym")
+
+[node name="Light6" type="CSGBox3D" parent="Node3D/Light/CSGBox3D" unique_id=458919466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.052850366)
+operation = 2
+use_collision = true
+collision_layer = 16384
+collision_mask = 0
+size = Vector3(0.5, 0.5, 0.69429934)
+material = SubResource("StandardMaterial3D_e65ym")
+
+[node name="Light" type="CSGBox3D" parent="Node3D/Light/CSGBox3D" unique_id=1778304419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.36848414)
+use_collision = true
+collision_layer = 16384
+collision_mask = 0
+size = Vector3(0.49, 0.49, 0.0627622)
+material = SubResource("StandardMaterial3D_e65ym")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Node3D/Light/CSGBox3D/Light" unique_id=746216224]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.4322599e-08, -0.00042900443)
+operation = 2
+radius = 0.15
+sides = 18
+material = SubResource("StandardMaterial3D_e65ym")
+
+[node name="Light2" type="CSGBox3D" parent="Node3D/Light/CSGBox3D" unique_id=238605068]
+transform = Transform3D(-4.371139e-08, 0.8977929, 0.44041795, -1, -3.9243773e-08, -1.925128e-08, 0, -0.44041795, 0.8977929, 0.35539442, 0, 0.5460735)
+use_collision = true
+collision_layer = 16384
+collision_mask = 0
+size = Vector3(0.5, 0.041464843, 0.39990234)
+material = SubResource("StandardMaterial3D_e65ym")
+
+[node name="Light3" type="CSGBox3D" parent="Node3D/Light/CSGBox3D" unique_id=413655363]
+transform = Transform3D(1, 0, 0, 0, 0.8977929, 0.44041795, 0, -0.44041795, 0.8977929, 0, 0.35539442, 0.5460735)
+use_collision = true
+collision_layer = 16384
+collision_mask = 0
+size = Vector3(0.5, 0.041464843, 0.39990234)
+material = SubResource("StandardMaterial3D_e65ym")
+
+[node name="Light4" type="CSGBox3D" parent="Node3D/Light/CSGBox3D" unique_id=1935299835]
+transform = Transform3D(-4.371139e-08, -0.8977929, -0.44041795, 1, -3.9243773e-08, -1.925128e-08, 0, -0.44041795, 0.8977929, -0.35539442, 0, 0.5460735)
+use_collision = true
+collision_layer = 16384
+collision_mask = 0
+size = Vector3(0.5, 0.041464843, 0.39990234)
+material = SubResource("StandardMaterial3D_e65ym")
+
+[node name="Light5" type="CSGBox3D" parent="Node3D/Light/CSGBox3D" unique_id=834615277]
+transform = Transform3D(-1, 7.8487545e-08, 3.850256e-08, -8.742278e-08, -0.8977929, -0.44041795, 0, -0.44041795, 0.8977929, 3.106957e-08, -0.35539442, 0.5460735)
+use_collision = true
+collision_layer = 16384
+collision_mask = 0
+size = Vector3(0.5, 0.041464843, 0.39990234)
+material = SubResource("StandardMaterial3D_e65ym")
+
+[node name="Node3D" type="Node3D" parent="Node3D/Light/CSGBox3D" unique_id=468157513]
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Node3D/Light/CSGBox3D/Node3D" unique_id=1560279556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0029296875, 0.0021896362, 0.31486827)
+size = Vector3(0.47802734, 0.47032166, 0.10108594)
+material = SubResource("StandardMaterial3D_50ewd")
