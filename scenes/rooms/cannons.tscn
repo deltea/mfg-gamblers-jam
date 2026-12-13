@@ -281,8 +281,8 @@ size = Vector3(45, 66.0318, 0.103637695)
 material = ExtResource("3_hogy4")
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="Section2/CSGBox3D" unique_id=932044350]
-transform = Transform3D(0.49999717, 0, 0.8660207, 0, 1, 0, -0.8660207, 0, 0.49999717, -16.386293, 18.5159, 36.518997)
-size = Vector3(45, 66.0318, 0.103637695)
+transform = Transform3D(0.4999972, 0, 0.8660205, 0, 1, 0, -0.8660205, 0, 0.4999972, -16.386293, -1.4682007, 36.518997)
+size = Vector3(45, 106, 0.103637695)
 material = ExtResource("3_hogy4")
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="Section2/CSGBox3D" unique_id=1458041050]
@@ -868,7 +868,7 @@ transform = Transform3D(0.9999918, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999136, 0, 
 rotation_mode = 0
 
 [node name="ContinuousPath" type="Path3D" parent="Section4/ContinuousPath/PathFollow3D/ContinuousPath3/PathFollow3D" unique_id=1641172527 node_paths=PackedStringArray("components")]
-transform = Transform3D(1, 0, 0, 0, 0.9994254, 0, 0, 0, 0.9994254, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 0.9948026, 0, 0, 0, 0.9965517, 0, 0, 0)
 curve = SubResource("Curve3D_1iwbt")
 script = ExtResource("13_dnkxw")
 acceleration = 30.0
@@ -885,7 +885,7 @@ transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 0, 0, 0)
 rotation_mode = 0
 
 [node name="AnimatableBody3D" type="AnimatableBody3D" parent="Section4/ContinuousPath/PathFollow3D/ContinuousPath3/PathFollow3D/ContinuousPath/PathFollow3D" unique_id=1224070813]
-transform = Transform3D(1.0000248, -1.3026387e-06, -2.733922e-06, 1.3025758e-06, 0.99994475, 7.1047924e-07, 2.7337328e-06, -7.1050135e-07, 0.9999458, 0, 0, 0)
+transform = Transform3D(1.0001353, -1.302324e-06, -2.7351837e-06, 1.3005235e-06, 0.99877757, 7.0940575e-07, 2.7313376e-06, -7.09883e-07, 0.9991293, 0, 0, 0)
 collision_layer = 2
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Section4/ContinuousPath/PathFollow3D/ContinuousPath3/PathFollow3D/ContinuousPath/PathFollow3D/AnimatableBody3D" unique_id=364083521]

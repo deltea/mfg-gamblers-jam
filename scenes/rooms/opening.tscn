@@ -96,6 +96,8 @@ metadata/_custom_type_script = "uid://cqdbhpjvkmvu0"
 
 [node name="CSGBox3D" type="CSGBox3D" parent="Section1/MoveablePlatform" unique_id=1363556990]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+use_collision = true
+collision_layer = 2
 size = Vector3(3, 4, 0.385)
 material = ExtResource("5_gnob5")
 

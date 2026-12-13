@@ -50,9 +50,6 @@ func _is_valid(a) -> bool:
 	## Then default to index. If nothing's found this'll default to 0.
 	var index := int(a)
 	if components.size() > index: # Make sure there's actually a component for this index.
-		print("Asked by ", self)
-		
-		print('\tret ', components[index].state)
 		return components[index].state
 	
 	return false

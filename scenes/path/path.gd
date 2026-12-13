@@ -96,7 +96,6 @@ func _ensure_path3d() -> void:
 	## Replace with a Path3D if just a normal Node.
 	if Engine.is_editor_hint():
 		if not is_instance_of(self, Path3D):
-			print("REPLACING ", self)
 			_replace_with_path()
 
 ## Replace this node with one that is a Path3D

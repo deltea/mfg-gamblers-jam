@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://j6rcm6qbqmlb"]
 
 [ext_resource type="Script" uid="uid://dy5fhoefateab" path="res://scenes/crank_point/crank_point.gd" id="1_vh4ir"]
+[ext_resource type="AudioStream" uid="uid://1wx2h3j7tdd5" path="res://assets/sounds/crank.wav" id="2_uy657"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uy657"]
 albedo_color = Color(0.6313726, 0.6313726, 0.6313726, 1)
@@ -23,6 +24,11 @@ emission_energy_multiplier = 3.66
 material = SubResource("StandardMaterial3D_onw7v")
 size = Vector3(0.15, 0.21, 0.15)
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_uy657"]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("2_uy657")
+
 [node name="CrankPoint" type="Marker3D" unique_id=497848279]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 script = ExtResource("1_vh4ir")
@@ -42,3 +48,8 @@ shape = SubResource("SphereShape3D_l2hhy")
 transform = Transform3D(0.70710677, 1.2802767e-08, -0.7071067, 1.2802769e-08, 0.9999999, 3.0908616e-08, 0.7071067, -3.0908616e-08, 0.70710677, 0, -0.050683618, 0)
 visible = false
 mesh = SubResource("BoxMesh_vh4ir")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=2547620]
+stream = SubResource("AudioStreamRandomizer_uy657")
+volume_db = 19.0
+max_distance = 10.0

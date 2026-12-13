@@ -32,11 +32,16 @@ func _on_crank_point_maxed_out() -> void:
 	crank_point.restriction.x = PI * 2 * 2
 
 	Events.cam_shake.emit(0.005, 0.1)
+	
 
 	await get_tree().create_timer(2.0).timeout
+	
+	$AudioStreamPlayer3D.play()
 
 	Events.cam_shake.emit(0.02, 10.0)
 
 	await get_tree().create_timer(2.0).timeout
+	
+	
 
 	RoomManager.change_scene_to_packed(target_scene)

@@ -9,6 +9,8 @@ signal maxed_out
 # Emitted when the crank hits its lower bound.
 signal mined_out
 
+@onready var sfx := $AudioStreamPlayer3D
+
 ## How much this point... doesn't wanna be cranked.
 @export_range(1.0, 15.0) var resistance := 2.0
 
@@ -35,9 +37,13 @@ var inertia :float
 ## A sum of the amount this crank point has been rotated.
 var total_rotation := 0.0
 
+var tick_dist := 0.0
 
 func _process(delta: float) -> void:
 	
+	if abs(tick_dist - total_rotation) > 0.2:
+		sfx.play()
+		tick_dist = total_rotation
 	
 	if inertia != 0:
 		

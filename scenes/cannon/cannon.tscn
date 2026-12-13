@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://qveot7435o82" path="res://scripts/spawner.gd" id="3_p7cvk"]
 [ext_resource type="PackedScene" uid="uid://yckg72sbkl8k" path="res://scenes/cannon_ball/cannon_ball.tscn" id="4_s14hi"]
 [ext_resource type="PackedScene" uid="uid://d16ogweoi3w4f" path="res://scenes/velocity_indicator/velocity_indicator.tscn" id="5_lb0lo"]
+[ext_resource type="AudioStream" uid="uid://b1n11a8mduec5" path="res://assets/sounds/cannon.wav" id="6_xrbou"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_dhcmq"]
 top_radius = 0.75
@@ -34,11 +35,16 @@ albedo_color = Color(3.7274637, 0, 0, 0.21568628)
 material = SubResource("StandardMaterial3D_8vopi")
 size = Vector3(0.05, 0.05, 0.2)
 
-[sub_resource type="MultiMesh" id="MultiMesh_xrbou"]
+[sub_resource type="MultiMesh" id="MultiMesh_styri"]
 transform_format = 1
 instance_count = 22
 mesh = SubResource("BoxMesh_8vopi")
 buffer = PackedFloat32Array(-4.371139e-08, 0, 1, 0, 0, 1, 0, 0, -1, 0, -4.371139e-08, 0, -4.371139e-08, 0, 1, 1, 0, 1, 0, -0.0375, -1, 0, -4.371139e-08, 0, -4.371139e-08, 0, 1, 2, 0, 1, 0, -0.15, -1, 0, -4.371139e-08, 0, -4.371139e-08, 0, 1, 3, 0, 1, 0, -0.3375, -1, 0, -4.371139e-08, 0, -4.371139e-08, 0, 1, 4, 0, 1, 0, -0.6, -1, 0, -4.371139e-08, 0, -4.371139e-08, 0, 1, 5, 0, 1, 0, -0.93749994, -1, 0, -4.371139e-08, 0, -4.371139e-08, 0, 1, 6, 0, 1, 0, -1.35, -1, 0, -4.371139e-08, 0, -4.371139e-08, 0, 1, 7, 0, 1, 0, -1.8374999, -1, 0, -4.371139e-08, 0, -4.371139e-08, 0, 1, 8, 0, 1, 0, -2.4, -1, 0, -4.371139e-08, 0, -4.371139e-08, 0, 1, 9, 0, 1, 0, -3.0374997, -1, 0, -4.371139e-08, 0, -4.371139e-08, 0, 1, 10, 0, 1, 0, -3.7499998, -1, 0, -4.371139e-08, 0, -4.371139e-08, 0, 1, 11, 0, 1, 0, -4.5375, -1, 0, -4.371139e-08, 0, -4.371139e-08, 0, 1, 12, 0, 1, 0, -5.4, -1, 0, -4.371139e-08, 0, -4.371139e-08, 0, 1, 13, 0, 1, 0, -6.337499, -1, 0, -4.371139e-08, 0, -4.371139e-08, 0, 1, 14, 0, 1, 0, -7.3499994, -1, 0, -4.371139e-08, 0, -4.371139e-08, 0, 1, 15, 0, 1, 0, -8.437499, -1, 0, -4.371139e-08, 0, -4.371139e-08, 0, 1, 16, 0, 1, 0, -9.6, -1, 0, -4.371139e-08, 0, -4.371139e-08, 0, 1, 17, 0, 1, 0, -10.837501, -1, 0, -4.371139e-08, 0, -4.371139e-08, 0, 1, 18, 0, 1, 0, -12.149999, -1, 0, -4.371139e-08, 0, -4.371139e-08, 0, 1, 19, 0, 1, 0, -13.537498, -1, 0, -4.371139e-08, 0, -4.371139e-08, 0, 1, 20, 0, 1, 0, -14.999999, -1, 0, -4.371139e-08, 0, -4.371139e-08, 0, 1, 21, 0, 1, 0, -16.537497, -1, 0, -4.371139e-08, 0)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_dhcmq"]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("6_xrbou")
 
 [node name="Cannon" type="Node3D" unique_id=2069129924]
 script = ExtResource("1_xgg2g")
@@ -138,9 +144,14 @@ material = SubResource("StandardMaterial3D_nvjdn")
 
 [node name="VelocityIndicator" parent="Cannon" unique_id=1912871644 instance=ExtResource("5_lb0lo")]
 transform = Transform3D(0.03371615, -0.9994316, 0, 0.9994316, 0.03371615, 0, 0, 0, 1, 0, 0, 0)
-multimesh = SubResource("MultiMesh_xrbou")
+multimesh = SubResource("MultiMesh_styri")
 point_count = 22
 velocity = Vector3(20, 0, 0)
 acceleration = Vector3(0, -0.35, 0)
 
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1617839551]
+stream = SubResource("AudioStreamRandomizer_dhcmq")
+volume_db = 4.0
+
 [connection signal="maxed_out" from="Fire" to="Cannon/Spawner" method="spawn"]
+[connection signal="maxed_out" from="Fire" to="AudioStreamPlayer3D" method="play"]

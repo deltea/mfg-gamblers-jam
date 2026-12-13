@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://duvs2jv1jhyil" path="res://scenes/elevator/elevator.gd" id="1_x8gua"]
 [ext_resource type="Texture2D" uid="uid://cvyyaqccxabgw" path="res://assets/textures/placeholder_textures/orange/texture_12.png" id="2_7w7uo"]
 [ext_resource type="PackedScene" uid="uid://j6rcm6qbqmlb" path="res://scenes/crank_point/crank_point.tscn" id="3_21fob"]
+[ext_resource type="AudioStream" uid="uid://lia24dpvtqwu" path="res://assets/sounds/elevator.wav" id="4_hadwe"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_daa6b"]
 albedo_texture = ExtResource("2_7w7uo")
@@ -108,6 +109,12 @@ shape = SubResource("BoxShape3D_21fob")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="DoorRight" unique_id=428433423]
 mesh = SubResource("BoxMesh_8ved2")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1664317438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2716942, 0.866766)
+stream = ExtResource("4_hadwe")
+volume_db = 3.0
+pitch_scale = 0.4
 
 [connection signal="cranked" from="CrankPoint" to="." method="_on_crank_point_cranked"]
 [connection signal="maxed_out" from="CrankPoint" to="." method="_on_crank_point_maxed_out"]

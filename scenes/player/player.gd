@@ -24,6 +24,8 @@ var mouse_delta := Vector2.ZERO
 var is_grounded := false
 var crank :Crank # The crank this player owns.
 
+var walk_dist :Vector3
+
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
@@ -56,7 +58,14 @@ func _physics_process(dt: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, DECELERATION * dt)
 		velocity.z = move_toward(velocity.z, 0, DECELERATION * dt)
-
+	
+	if is_on_floor() and dir:
+		if walk_dist.distance_to(global_position) > 1.6:
+			walk_dist = global_position
+			$AudioStreamPlayer3D.play()
+	else:
+		walk_dist = global_position
+	
 	move_and_slide()
 
 
